@@ -6,17 +6,19 @@
 
 Kladden er ikke udsendt og indeholder ingen researchfund. Det tidligere billedbaserede script nedenfor bevares. Den nye retning er valgt af brugeren; afstemning med PM og UX om det samlede forløb er ikke dokumenteret. Se [beslutning 2026-11-16](../context/beslutninger.md).
 
+Surveyet er en afgrænset undersøgelse af det overordnede spørgsmål i [02](02-researchspoergsmaal.md): Det fokuserer på serier og ét konkret besøg inden for den seneste uge, ikke på alle situationer, hvor seerne bruger programsiden.
+
 ## Metode
 [udfyld: fx moderede usability-tests + korte interviews, X deltagere, remote/fysisk]
 
-## Survey: researchspørgsmål
-Overordnet spørgsmål: Hvilke informationselementer har brugerne reelt brug for for at afkode relevans?
+## Survey: fokusspørgsmål
+Surveyet undersøger det overordnede spørgsmål for serierejser ved at spørge til:
 
-1. **Orientering:** Hvilke informationer lægger brugerne mærke til, når de vurderer en serie?
-2. **Videnshuller:** Hvilke informationer mangler de for at kunne afkode relevans?
-3. **Kontekst:** Ændrer informationsbehovet sig mellem fx fiktion og underholdning?
+1. **Situation og mål:** Hvad satte besøget i gang, og hvad ville seeren opnå?
+2. **Sidens rolle:** Besøgte seeren programsiden, og hvordan hjalp eller hindrede siden seeren?
+3. **Resultat:** Hvad gjorde seeren bagefter, og lykkedes det at nå målet?
 
-Valgt i chat 2026-11-12; se [beslutninger](../context/beslutninger.md).
+Spørgsmålene om, hvilke informationer seerne lægger mærke til og mangler, stammer fra det tidligere billedbaserede surveyoplæg. De er ikke længere projektets overordnede researchspørgsmål.
 
 ## Survey: udkast til script
 

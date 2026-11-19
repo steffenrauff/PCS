@@ -16,6 +16,8 @@ Hører til: [undersøgelsesdesign](03-undersoegelsesdesign.md) og [beslutninger]
 
 Undersøge, hvilke behov brugerne har i deres rejser omkring serier, og hvordan programsiden hjælper eller hindrer dem i at komme videre.
 
+Surveyet bidrager til projektets overordnede researchspørgsmål i [02](02-researchspoergsmaal.md), men afgrænser sig til ét konkret serierelateret besøg.
+
 Serier er første anvendelsesområde for et rammeværk, der senere kan afprøves på andre indholdstyper. Undersøgelsen skal ikke kortlægge programsidens samlede anvendelse.
 
 Dette er et andet undersøgelsesdesign end det tidligere [billedbaserede surveyscript](survey-script.md). Det tidligere script bevares. Denne kladde dokumenterer brugerens valgte retning for Preely-surveyet, ikke en ny PM/UX-godkendelse af det samlede PCS-scope.

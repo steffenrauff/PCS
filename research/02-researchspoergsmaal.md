@@ -18,15 +18,17 @@ Spørgsmålene bruger OKR'ens egne ord og læses sådan:
 
 > **Forslag til workshoppen:** "Indholdet" omfatter også adgang (`adgang`). Det er det mest dokumenterede problem i 01, og uden det overser vi den største kendte kilde til forkert forståelse.
 
-## Overordnede spørgsmål
-KR 1 bygger på "eksisterende viden på tværs af huset og nye kvalitative indsigter". Derfor er der to spor med hvert sit overordnede spørgsmål:
+## Overordnet researchspørgsmål
+**I hvilke situationer bruger seerne programsiden, hvad forsøger de at opnå, og hvordan hjælper eller hindrer siden dem i at nå deres mål?**
 
-| Spor | Overordnet spørgsmål | Delspørgsmål | Kilder |
+Spørgsmålet undersøges gennem to spor. De er ikke hver deres overordnede researchspørgsmål, men bidrager på hver sin måde til at besvare det fælles spørgsmål:
+
+| Spor | Bidrag til det overordnede spørgsmål | Delspørgsmål | Kilder |
 |---|---|---|---|
-| **HS1: Internt** | **Hvad ved vi, og hvad antager vi, internt om brugernes behov for at afkode og forstå programsiderne?** | RQ0a, RQ11, RQ15-17 | Indsigtsoversigt (01), workshop, UX-vidensdeling, data |
-| **HS2: Brugerne** | **Hvor godt hjælper programsiderne brugerne med at afkode og forstå indholdet?** | RQ0b, RQ1-10 | Nye kvalitative sessioner |
+| **HS1: Internt** | Samler, hvad vi ved og antager om seernes situationer, mål og programsidens rolle. | RQ0a, RQ11, RQ15-17 | Indsigtsoversigt (01), workshop, UX-vidensdeling, data |
+| **HS2: Brugerne** | Undersøger seernes brug af programsiden og sidens bidrag til deres mål. | RQ0b, RQ1-10, RQ18 | Nye kvalitative sessioner |
 
-I HS1 skelnes der mellem det, vi **ved** (evidens A/B), og det, vi **antager** (evidens C, fx workshop-antagelser og egne screenshot-hypoteser). HS2 afprøver de vigtigste antagelser fra HS1. Det er derfor, workshoppen kommer før sessionerne.
+I HS1 skelnes der mellem det, vi **ved** (evidens A/B), og det, vi **antager** (evidens C, fx workshop-antagelser og egne screenshot-hypoteser). HS1 hjælper med at prioritere videnshullerne, som HS2 undersøger hos brugerne. Det er derfor, workshoppen kommer før sessionerne.
 
 ## Delspørgsmål
 
@@ -89,13 +91,13 @@ Opdateres løbende, når der kommer nye kilder eller sessioner. Indsigts-numrene
 
 | Spor | RQ | Spørgsmål (kort) | Prio | Aktiviteter | Indsigter indtil nu | Status |
 |---|---|---|---|---|---|---|
-| **HS1** | | **Internt: Hvad ved vi, og hvad antager vi, internt om brugernes behov for at afkode og forstå programsiderne?** | | | | |
+| **HS1** | | **Internt: Hvad ved og antager vi om seernes situationer, mål og programsidens rolle?** | | | | |
 | HS1 | RQ0a | Hvad mener vi med afkode og forstå? | 1 | • Workshop m. PM 9/11<br>• Leah 9/11<br>• øvrige UX'ere<br>• begrebsområde i Lucid | **Workshop 9/11 (K20, C):** At afkode og forstå er at **reducere usikkerhed om programmet**, så vi måler både korrekthed og sikkerhed.<br>**Afkode** – brugeren kan finde og aflæse informationen på siden: Er den synlig, læsbar og til at finde?<br>**Forstå** – brugeren danner et korrekt billede af det, hun har aflæst, og ved, hvor sikker hun er.<br>Rammeværk: før, under og efter afspilning. "Under" = Se videre på programside og forside (RQ18). "Efter" er ikke defineret. PM og UX er enige i definitionen i begreber.md | Besvaret |
 | HS1 | RQ15 | Hvad antager teamet om, hvor godt brugerne afkoder og forstår, og hvor er vi mest usikre? | 1 | • Workshop "Hvad tror vi, brugerne forstår?" 9/11<br>• 2×2-prioritering | **Workshop 9/11 (K20, C):** Fem antagelser fra PM, alle om metadata i fasen *før*: A1 produktionsår på serier · A2 antal afsnit (#26) · A3 overblik over alle Forræder-produktioner (#33, #35) · A4 medvirkende (#37) · A5 er "Reality" nok, eller skal der mere kategorisering til (#10, #28, #36). Plus 11 screenshot-hypoteser (C) i programsider.md | Besvaret |
 | HS1 | RQ16 | Hvad ved vi fra tidligere undersøgelser om brugernes evne til at afkode og forstå programsiden? | 1 | • Leah 9/11<br>• Marie-Louise og Jakob (svaret)<br>• øvrige UX'ere<br>• URR og Lucid-boards | #1, #2, #4 (K02) · #7-9 (K03) · #32 næste episode (C) · #33-35 Indholdsrelationer (C)<br>**Fortolkning: indholdsrelationer (C)**<br>**Afkode:** Brugeren kan kun aflæse det, der står på siden. Ligger sæsoner, trailere, bonusmateriale og resten af en franchise ikke dér, ser brugeren ikke, at det findes (#33-35).<br>**Forstå:** Relationerne giver kontekst, fx "del 2", "ny sæson på vej" eller "samme univers". Genre og univers er det, brugerne vurderer relevans ud fra (#28).<br>**Beslutte:** Siden skal støtte både at udforske og at fortsætte. Uden relationer mister brugeren overblikket over næste skridt.<br>**Årsag:** regel (PEI), ikke design. | Besvaret |
 | HS1 | RQ11 | Hvilke indsigter er der om trailerens betydning for valget om at afspille? | 1 | • Trailer-POC-slides (K19)<br>• Spørg PM om desktop-web, iOS og tidlige stop | **Trailer-POC (K19):**<br>• Ingen entydig effekt på aktivering: 3 af 41 delanalyser signifikante, to højere og én lavere (#38, A)<br>• Store skærme: 6 af 8 titler har højere aktivering med trailer på Android TV eller Smart TV, ikke signifikanstestet (#39, A)<br>• Få ser traileren: 5-11 % ser mindst halvdelen på desktop og TV, ca. 2 % på Android mobil (#40, A)<br>• Mobil: intet positivt signal, flere søgninger og lavere aktivering (#41, A)<br>• Før premiere finder brugerne programsiden via Google ca. 2 uger før, men trailervideoen i søgeresultatet giver næsten ingen klik (#42-43, A)<br>**Fortolkning (C):** Traileren er ikke en generel løftestang for afspilning. Den kan afstemme forventninger på store skærme, men få ser den, så key art og tekst bærer stadig afkodningen. | Delvist |
 | HS1 | RQ17 | Benchmark: hvordan udstiller andre tjenester metadata på programsider? | 2 | • Benchmark af Netflix og Disney+ (K21)<br>• Screenshots af indloggede sider (web, iOS) | #37 mere metadata er hygiejne (C) · **K21 (C):** Begge viser flere genrer (#44), medvirkende (#46) og år på serier (#47). Kun Netflix viser stemningstags (#45) og lægger detaljer i lag (#48). Play er under standarden på genrer, medvirkende og år | Delvist |
-| **HS2** | | **Brugerne: Hvor godt hjælper programsiderne brugerne med at afkode og forstå indholdet?** | | | | |
+| **HS2** | | **Brugerne: Hvordan bruger seerne programsiden, og hvordan hjælper eller hindrer den dem i at nå deres mål?** | | | | |
 | HS2 | RQ0b | Hvad skal brugerne selv forstå for at vælge? | 1 | • Design (åbne spørgsmål)<br>• sessioner | #1 skimmer tekst (A) · #17 serie frem for episode (B) · #28 genre driver relevans (B) · #49-50 medvirkende kan påvirke valg (B, selvrapporteret og ikke specifikt på programsiden) | Delvist (indirekte) |
 | HS2 | RQ1 | Afkoder de type og handlinger? | 2 | • Workshop<br>• design<br>• sessioner | #5 collage-key art forvirrer (B) · #17 (B) | Hul |
 | HS2 | RQ2 | Hvilke elementer afkoder relevans? | 2 | • Confluence (titleart, labels)<br>• workshop<br>• sessioner | #1 (A) · #24 "Læs mere" (C) · #27 key art (B) | Delvist |

@@ -2,6 +2,13 @@
 
 Nyeste øverst. Én beslutning pr. afsnit.
 
+## 2026-11-18: Fælles overordnet researchspørgsmål for programsider
+- **Kontekst:** Det tidligere surveyoplæg tog udgangspunkt i et screenshot og en situation, hvor seeren vurderer, om vedkommende vil afspille indholdet med det samme. Det dækkede ikke programsidens forskellige brugssituationer og seernes forskellige mål.
+- **Beslutning:** Projektets overordnede researchspørgsmål er: "I hvilke situationer bruger seerne programsiden, hvad forsøger de at opnå, og hvordan hjælper eller hindrer siden dem i at nå deres mål?" HS1 og HS2 er undersøgelsesspor under dette fælles spørgsmål.
+- **Begrundelse:** Forstå først seernes situationer, mål og programsidens rolle, før der fokuseres på bestemte informationselementer på siden.
+- **Konsekvens:** [02](../research/02-researchspoergsmaal.md) bruger spørgsmålet som fælles ramme. Surveyet i [03](../research/03-undersoegelsesdesign.md) og [serie-surveykladden](../research/programside-serier-survey.md) er afgrænsede bidrag, ikke dækkende for alle programsidens brugssituationer. Det tidligere billedbaserede oplæg bevares som historisk udkast.
+- **Kilde:** Brugerens beslutning i denne samtale, 2026-11-18.
+
 ## 2026-11-16: Preely-survey starter med serier og konkrete brugerrejser
 - **Kontekst:** Brugeren vil undersøge, hvilke behov programsiden adresserer i brugerrejserne, før der fokuseres på enkelte informationselementer.
 - **Beslutning:** Første Preely-survey afgrænses til serier og tager udgangspunkt i det seneste serierelaterede besøg inden for syv dage. Både rejser med og uden programsiden indgår. Rammeværket er version 1 til senere afprøvning på andre indholdstyper.
@@ -15,6 +22,7 @@ Nyeste øverst. Én beslutning pr. afsnit.
 - **Begrundelse:** Ikke oplyst.
 - **Konsekvens:** Spørgsmålene bruges som grundlag for surveyudformningen i [03](../research/03-undersoegelsesdesign.md). Det øvrige undersøgelsesdesign er ikke ændret.
 - **Kilde:** Brugerens valg i chat 2026-11-12.
+- **Status:** Supersederet som projektets overordnede framing af beslutningen 2026-11-18. Spørgsmålene bevares som historisk udgangspunkt for det tidligere billedbaserede oplæg.
 
 ## 2026-11-09: RQ12-14 fjernes
 - **Kontekst:** RQ12 (kundeservicedata om adgang), RQ13 (indgang og afspilning efter besøg, tidlige stop) og RQ14 ("Andre så også", allerede besvaret).
