@@ -11,7 +11,7 @@ Hører til: [undersøgelsesdesign](03-undersoegelsesdesign.md) og [beslutninger]
 - Ved afslutning af opsætningen var både deltagerlink og paneldeling deaktiveret. Intet var sendt ud, og Preely viste 0 deltagere. Tekniske gennemløb foregik i preview, ikke som researchbesvarelser.
 - Denne fil dokumenterer opsætningen, men synkroniseres ikke automatisk med Preely.
 - 2026-11-19: Kladden er justeret efter sparringen om den nye overordnede framing (se [beslutning 2026-11-18](../context/beslutninger.md)): spørgsmål 10 skelner nu mellem hjælp og hindring, og vejen uden programside har fået to ekstra spørgsmål om behov og valg (08B og 09B). Deling er stadig slået fra, og der er ingen deltagere.
-- 2026-11-19 (senere): Tidsvinduet er strammet til "I dag" og "I går". Et foreslået erindringsspørgsmål (01B) og det åbne målspørgsmål (02) blev oprettet og igen fjernet samme dag. 01 er derfor fulgt direkte af 03; numrene er interne labels og er ikke omnummereret. Lucid-tabellen "Programside-serie-survey" er opdateret tilsvarende.
+- 2026-11-19 (senere): Tidsvinduet er strammet til "I dag" og "I går". Et foreslået erindringsspørgsmål (01B) og det åbne målspørgsmål (02) blev oprettet og igen fjernet samme dag. 01 er derfor fulgt direkte af 03; numrene er interne labels og er ikke omnummereret. Derefter er 03 omformuleret til et situationsspørgsmål, 09 er blevet et flervalgsspørgsmål om, hvilke dele af siden der blev brugt, og 10 er tilbage til den oprindelige skala uden "gjorde det sværere"-svaret. Lucid-tabellen "Programside-serie-survey" er opdateret tilsvarende.
 - Platformreference: [Preelys vejledning om branching](https://preely.com/academy/branching/).
 
 ## Formål og afgrænsning
@@ -64,13 +64,13 @@ Numrene er interne labels i Preely, ikke et krav om synlige spørgsmålsnumre fo
 | Label | Type | Næste trin |
 |---|---|---|
 | 01 Screening - seneste besøg | Screening, ét svar | "I dag" og "I går" → 03. Øvrige → screeningafslutning |
-| 03 Primært formål | Ét svar | 04 |
+| 03 Primært formål (Preely-label; nu situationsspørgsmål) | Ét svar | 04 |
 | 04 Anledning | Åbent | 05 |
 | 05 Enhed | Ét svar | 06 |
 | 06 Programside besøgt | Branching | Ja → 07. Nej / usikker → 06B |
 | 07 Titel og vej ind | Åbent | 08 |
 | 08 Behov på siden | Åbent | 09 |
-| 09 Brug af siden | Åbent | 10 |
+| 09 Brug af siden | Flere svar | 10 |
 | 10 Sidens hjælp | Ét svar | 11 |
 | 11 Næste handling | Ét svar | 12A |
 | 12A Resultat - med side | Ét svar | 13A |
@@ -113,17 +113,14 @@ Screeningafslutning:
 
 > Tak for din interesse. Denne undersøgelse handler om oplevelser fra i dag eller i går, så du behøver ikke besvare flere spørgsmål.
 
-### 03 Primært formål
+### 03 Situation ved besøgets start
 
-**Hvad beskriver bedst dit vigtigste formål ved besøget?**
+**Hvad beskriver bedst situationen, da du åbnede TV 2 Play?**
 
-- Finde en serie uden at have en bestemt i tankerne
-- Vurdere, om en bestemt serie var noget for mig
-- Begynde på en serie, jeg allerede havde besluttet at se
-- Fortsætte eller genoptage en serie
-- Finde et bestemt afsnit eller en bestemt sæson
-- Tjekke, om der var kommet nye afsnit, eller hvornår de kom
-- Finde eller gemme en serie til senere
+- Jeg vidste præcis, hvad jeg ville se
+- Jeg havde en bestemt serie i tankerne, men skulle først finde ud af noget
+- Jeg havde nogle muligheder i tankerne
+- Jeg vidste ikke, hvad jeg ville se
 - Noget andet
 - Husker ikke
 
@@ -170,20 +167,31 @@ Hvis du ikke havde et bestemt formål med at åbne siden, må du gerne skrive de
 
 ### 09 Brug af siden
 
-**Hvad brugte du på siden?**
+**Hvilke dele af siden brugte du eller lagde du mærke til?**
 
-Beskriv de informationer eller muligheder, du brugte, og hvad du brugte dem til. Skriv gerne “intet”, hvis du blot gik videre.
+Vælg gerne flere (Preely: `Multiple choice` med flere svar tilladt).
+
+- Beskrivelsen af serien
+- Billeder
+- Trailer eller videoklip
+- Afspilningsknappen
+- Sæsoner
+- Afsnit
+- Information om nye eller kommende afsnit
+- Medvirkende
+- Mulighed for at gemme/min liste
+- Andet
+- Husker ikke
 
 ### 10 Sidens hjælp
 
-**Hvordan hjalp eller hindrede siden dig i det, du ville?**
+**I hvilken grad hjalp siden dig med det, du ville?**
 
-- Siden gjorde det sværere for mig
-- Siden hjalp mig slet ikke
-- Siden hjalp mig i mindre grad
-- Siden hjalp mig i nogen grad
-- Siden hjalp mig i høj grad
-- Siden hjalp mig fuldt ud
+- Slet ikke
+- I mindre grad
+- I nogen grad
+- I høj grad
+- Fuldt ud
 - Jeg havde ikke et bestemt mål på siden
 - Ved ikke
 
@@ -261,10 +269,10 @@ Samme tekst ved normal afslutning og ved "Nej" i 13A/13B:
 ## Analyse og begrænsninger
 
 - Kod hvert besøg efter rammeværkets seks dimensioner. Brug konkrete svar som belæg; udfyld ikke manglende oplysninger med antagelser.
-- Der er ikke længere et åbent målspørgsmål (02 er fjernet). Målet fanges af 03 (hjulpet kategori) og af anledning (04) og behov (08/08B); tolk derfor ikke 03 som seerens egne ord om målet.
-- Sammenhold 08, 09, 10 og 14 for programsidebesøg. En høj vurdering alene dokumenterer ikke, at siden er kritisk.
+- Der er ikke længere et åbent målspørgsmål (02 er fjernet), og 03 spørger til situationen ved start (vidste seeren, hvad hun ville se) frem for et formål. Målet fanges derfor indirekte af situation (03), anledning (04) og behov (08/08B). Tolk ikke 03 som seerens egne ord om målet.
+- Sammenhold 08, 09, 10 og 14 for programsidebesøg. 09 er nu hjulpet (flere valg), så den viser, hvilke dele af siden seeren brugte eller bemærkede, ikke hvad seeren brugte dem til; brug 08 og 14 til det. En høj vurdering i 10 dokumenterer ikke alene, at siden er kritisk.
 - Sammenhold 08 (behov med side) med 08B (behov uden side), så behov kan sammenlignes på tværs af de to veje. 09B viser, hvad seeren gjorde i stedet for at bruge siden; "ved ikke" er ikke evidens for, at siden var unødvendig.
-- Svaret "Siden gjorde det sværere for mig" i 10 markerer hindring og skal analyseres adskilt fra "Siden hjalp mig slet ikke".
+- Spørgsmål 10 har ikke en særskilt "gjorde det sværere"-mulighed. "Slet ikke" kan derfor betyde både ingen hjælp og hindring; hindring må aflæses af 14 og 13A.
 - Saml 12A/12B som samme analysemål, men bevar markeringen af vej. Gør tilsvarende for 13A/13B. Manglende svar fra den anden vej er strukturelt fravalg, ikke frafald.
 - Adskil "besøgte ikke" fra "usikker / husker ikke". Usikkerhed er ikke evidens for, at siden blev sprunget over.
 - Et besøg uden afspilning kan være vellykket, eksempelvis ved et afklaret fravalg eller en afklaret udgivelsesdato.

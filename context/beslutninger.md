@@ -2,6 +2,13 @@
 
 Nyeste øverst. Én beslutning pr. afsnit.
 
+## 2026-11-19: Spørgsmål 03, 09 og 10 erstattet med brugerens formuleringer
+- **Kontekst:** Efter at 01B og 02 var fjernet, ville brugeren have bedre, mere konkrete spørgsmål om situation, brug og hjælp.
+- **Beslutning:** 03 er nu "Hvad beskriver bedst situationen, da du åbnede TV 2 Play?" med seks svar. 09 er nu flervalg: "Hvilke dele af siden brugte du eller lagde du mærke til?" med elleve svar. 10 er tilbage til "I hvilken grad hjalp siden dig med det, du ville?" uden svaret "Siden gjorde det sværere for mig".
+- **Begrundelse:** Brugerens valg. 09 som flervalg er hurtigere at besvare og kræver mindre erindring end fritekst.
+- **Konsekvens:** Hindring kan ikke længere læses direkte af 10 og må udledes af 13A/13B og 14. 09 viser, hvilke dele af siden seeren brugte, men ikke hvad de blev brugt til. Se analysenoterne i [serie-surveykladden](../research/programside-serier-survey.md). Lucid-tabellen er opdateret.
+- **Kilde:** Brugerens bestilling i denne samtale, 2026-11-19.
+
 ## 2026-11-19: Kortere erindringsvindue, ingen erindringsspørgsmål og målspørgsmål fjernet
 - **Kontekst:** Surveyet accepterede besøg op til syv dage tilbage. Detaljer som om en programside blev åbnet glemmes hurtigt, og seere kan rekonstruere svar frem for at huske dem.
 - **Beslutning:** Screeningen accepterer kun "I dag" og "I går". Svarene "2-7 dage" og "mere end 7 dage" er erstattet af "For 2 dage siden eller mere" (afslutter). Et foreslået erindringsspørgsmål (01B) blev fravalgt, fordi screeningen allerede begrænser til højst 2 dage, og "husker ikke" håndteres i de relevante spørgsmål. Det åbne målspørgsmål 02 ("Hvad ville du gerne ved det besøg?") er fjernet, fordi det overlapper med 03.
