@@ -11,6 +11,7 @@ Hører til: [undersøgelsesdesign](03-undersoegelsesdesign.md) og [beslutninger]
 - Ved afslutning af opsætningen var både deltagerlink og paneldeling deaktiveret. Intet var sendt ud, og Preely viste 0 deltagere. Tekniske gennemløb foregik i preview, ikke som researchbesvarelser.
 - Denne fil dokumenterer opsætningen, men synkroniseres ikke automatisk med Preely.
 - 2026-11-19: Kladden er justeret efter sparringen om den nye overordnede framing (se [beslutning 2026-11-18](../context/beslutninger.md)): spørgsmål 10 skelner nu mellem hjælp og hindring, og vejen uden programside har fået to ekstra spørgsmål om behov og valg (08B og 09B). Deling er stadig slået fra, og der er ingen deltagere.
+- 2026-11-19 (senere): Tidsvinduet er strammet til "I dag" og "I går", og der er tilføjet et erindringsspørgsmål (01B). Lucid-tabellen "Programside-serie-survey" er opdateret tilsvarende.
 - Platformreference: [Preelys vejledning om branching](https://preely.com/academy/branching/).
 
 ## Formål og afgrænsning
@@ -25,7 +26,7 @@ Dette er et andet undersøgelsesdesign end det tidligere [billedbaserede surveys
 
 - Arbejdsafgrænsningen omfatter fiktionsserier, dokumentarserier og realityserier.
 - Film, sport, live og nyheder er udenfor.
-- Enheden for analysen er ét konkret serierelateret besøg inden for den seneste uge.
+- Enheden for analysen er ét konkret serierelateret besøg i dag eller i går.
 - Rejser både med og uden programsiden indgår. Ved flere programsider bruges den senest besøgte.
 - Der vises ikke et screenshot i denne version. Det tidligere billede af *Spillet* var materiale til et andet, billedbaseret undersøgelsesdesign.
 - Tidligere fiktive interviewfund er illustrative hypoteser, ikke evidens. De er ikke gemt som fund her.
@@ -62,7 +63,8 @@ Numrene er interne labels i Preely, ikke et krav om synlige spørgsmålsnumre fo
 
 | Label | Type | Næste trin |
 |---|---|---|
-| 01 Screening - seneste besøg | Screening, ét svar | Første tre svar → 02. Øvrige → screeningafslutning |
+| 01 Screening - seneste besøg | Screening, ét svar | "I dag" og "I går" → 01B. Øvrige → screeningafslutning |
+| 01B Erindring | Ét svar | 02 |
 | 02 Besøgets mål | Åbent | 03 |
 | 03 Primært formål | Ét svar | 04 |
 | 04 Anledning | Åbent | 05 |
@@ -103,16 +105,28 @@ Titel: **Sidste gang du brugte TV 2 Play i forbindelse med en serie**
 
 - I dag
 - I går
-- For 2-7 dage siden
-- For mere end 7 dage siden
+- For 2 dage siden eller mere
 - Det har jeg ikke gjort
 - Det husker jeg ikke
 
-De første tre svar har politikken `Approved`. De sidste tre har `End flow`.
+De to første svar har politikken `Approved`. De sidste tre har `End flow`. Tidsvinduet er bevidst kort, fordi erindring om detaljer, fx om en programside blev åbnet, falder hurtigt (se [beslutning 2026-11-19](../context/beslutninger.md)).
 
 Screeningafslutning:
 
-> Tak for din interesse. Denne undersøgelse handler om oplevelser fra den seneste uge, så du behøver ikke besvare flere spørgsmål.
+> Tak for din interesse. Denne undersøgelse handler om oplevelser fra i dag eller i går, så du behøver ikke besvare flere spørgsmål.
+
+### 01B Erindring
+
+**Hvor godt husker du dette besøg?**
+
+Det er helt i orden, hvis du ikke husker det hele.
+
+- Jeg husker det tydeligt
+- Jeg husker hovedtrækkene, men ikke alle detaljer
+- Jeg husker kun lidt
+- Jeg husker det næsten ikke
+
+Spørgsmålet ligger i selve testen (ikke i screeningen) og frasorterer ingen. Det bruges til at opdele og vægte svarene i analysen.
 
 ### 02 Besøgets mål
 

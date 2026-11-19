@@ -2,6 +2,13 @@
 
 Nyeste øverst. Én beslutning pr. afsnit.
 
+## 2026-11-19: Kortere erindringsvindue og erindringsspørgsmål i serie-surveyet
+- **Kontekst:** Surveyet accepterede besøg op til syv dage tilbage. Detaljer som om en programside blev åbnet glemmes hurtigt, og seere kan rekonstruere svar frem for at huske dem.
+- **Beslutning:** Screeningen accepterer kun "I dag" og "I går". Svarene "2-7 dage" og "mere end 7 dage" er erstattet af "For 2 dage siden eller mere" (afslutter). Et nyt spørgsmål, 01B "Hvor godt husker du dette besøg?", ligger først i testen og frasorterer ingen.
+- **Begrundelse:** Bedre erindringskvalitet og mulighed for at opdele og vægte svar efter, hvor godt seeren husker besøget.
+- **Konsekvens:** Rekrutteringsbredden bliver mindre. [Serie-surveykladden](../research/programside-serier-survey.md) og Lucid-tabellen er opdateret. Om et længere vindue kan accepteres, afgøres i pilotrunden. Tidligere beslutning 2026-11-16 om "seneste syv dage" er hermed ændret.
+- **Kilde:** Brugerens bestilling i denne samtale, 2026-11-19.
+
 ## 2026-11-19: Preely-kladden justeres efter det fælles researchspørgsmål
 - **Kontekst:** Vurderingen af spørgerammen pegede på, at "slet ikke" i spørgsmålet om sidens hjælp ikke kan skelne mellem ingen hjælp og hindring, og at vejen uden programside manglede spørgsmål om behov og valg.
 - **Beslutning:** I Preely er spørgsmål 10 omformuleret til "Hvordan hjalp eller hindrede siden dig i det, du ville?" med svaret "Siden gjorde det sværere for mig". Vejen uden programside har fået 08B (behov) og 09B (hvorfor ikke en programside).

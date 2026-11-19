@@ -6,7 +6,7 @@
 
 Kladden er ikke udsendt og indeholder ingen researchfund. Det tidligere billedbaserede script nedenfor bevares. Den nye retning er valgt af brugeren; afstemning med PM og UX om det samlede forløb er ikke dokumenteret. Se [beslutning 2026-11-16](../context/beslutninger.md).
 
-Surveyet er en afgrænset undersøgelse af det overordnede spørgsmål i [02](02-researchspoergsmaal.md): Det fokuserer på serier og ét konkret besøg inden for den seneste uge, ikke på alle situationer, hvor seerne bruger programsiden.
+Surveyet er en afgrænset undersøgelse af det overordnede spørgsmål i [02](02-researchspoergsmaal.md): Det fokuserer på serier og ét konkret besøg i dag eller i går, ikke på alle situationer, hvor seerne bruger programsiden.
 
 ## Metode
 [udfyld: fx moderede usability-tests + korte interviews, X deltagere, remote/fysisk]
