@@ -2,11 +2,11 @@
 
 Nyeste øverst. Én beslutning pr. afsnit.
 
-## 2026-11-19: Kortere erindringsvindue og erindringsspørgsmål i serie-surveyet
+## 2026-11-19: Kortere erindringsvindue, ingen erindringsspørgsmål og målspørgsmål fjernet
 - **Kontekst:** Surveyet accepterede besøg op til syv dage tilbage. Detaljer som om en programside blev åbnet glemmes hurtigt, og seere kan rekonstruere svar frem for at huske dem.
-- **Beslutning:** Screeningen accepterer kun "I dag" og "I går". Svarene "2-7 dage" og "mere end 7 dage" er erstattet af "For 2 dage siden eller mere" (afslutter). Et nyt spørgsmål, 01B "Hvor godt husker du dette besøg?", ligger først i testen og frasorterer ingen.
-- **Begrundelse:** Bedre erindringskvalitet og mulighed for at opdele og vægte svar efter, hvor godt seeren husker besøget.
-- **Konsekvens:** Rekrutteringsbredden bliver mindre. [Serie-surveykladden](../research/programside-serier-survey.md) og Lucid-tabellen er opdateret. Om et længere vindue kan accepteres, afgøres i pilotrunden. Tidligere beslutning 2026-11-16 om "seneste syv dage" er hermed ændret.
+- **Beslutning:** Screeningen accepterer kun "I dag" og "I går". Svarene "2-7 dage" og "mere end 7 dage" er erstattet af "For 2 dage siden eller mere" (afslutter). Et foreslået erindringsspørgsmål (01B) blev fravalgt, fordi screeningen allerede begrænser til højst 2 dage, og "husker ikke" håndteres i de relevante spørgsmål. Det åbne målspørgsmål 02 ("Hvad ville du gerne ved det besøg?") er fjernet, fordi det overlapper med 03.
+- **Begrundelse:** Bedre erindringskvalitet uden ekstra spørgsmål.
+- **Konsekvens:** Rekrutteringsbredden bliver mindre, og målet fanges nu kun som hjulpen kategori (03) plus anledning (04) og behov (08/08B). [Serie-surveykladden](../research/programside-serier-survey.md) og Lucid-tabellen er opdateret. Om et længere vindue kan accepteres, afgøres i pilotrunden. Tidligere beslutning 2026-11-16 om "seneste syv dage" er hermed ændret.
 - **Kilde:** Brugerens bestilling i denne samtale, 2026-11-19.
 
 ## 2026-11-19: Preely-kladden justeres efter det fælles researchspørgsmål

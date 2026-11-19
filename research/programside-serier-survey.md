@@ -11,7 +11,7 @@ Hører til: [undersøgelsesdesign](03-undersoegelsesdesign.md) og [beslutninger]
 - Ved afslutning af opsætningen var både deltagerlink og paneldeling deaktiveret. Intet var sendt ud, og Preely viste 0 deltagere. Tekniske gennemløb foregik i preview, ikke som researchbesvarelser.
 - Denne fil dokumenterer opsætningen, men synkroniseres ikke automatisk med Preely.
 - 2026-11-19: Kladden er justeret efter sparringen om den nye overordnede framing (se [beslutning 2026-11-18](../context/beslutninger.md)): spørgsmål 10 skelner nu mellem hjælp og hindring, og vejen uden programside har fået to ekstra spørgsmål om behov og valg (08B og 09B). Deling er stadig slået fra, og der er ingen deltagere.
-- 2026-11-19 (senere): Tidsvinduet er strammet til "I dag" og "I går", og der er tilføjet et erindringsspørgsmål (01B). Lucid-tabellen "Programside-serie-survey" er opdateret tilsvarende.
+- 2026-11-19 (senere): Tidsvinduet er strammet til "I dag" og "I går". Et foreslået erindringsspørgsmål (01B) og det åbne målspørgsmål (02) blev oprettet og igen fjernet samme dag. 01 er derfor fulgt direkte af 03; numrene er interne labels og er ikke omnummereret. Lucid-tabellen "Programside-serie-survey" er opdateret tilsvarende.
 - Platformreference: [Preelys vejledning om branching](https://preely.com/academy/branching/).
 
 ## Formål og afgrænsning
@@ -63,9 +63,7 @@ Numrene er interne labels i Preely, ikke et krav om synlige spørgsmålsnumre fo
 
 | Label | Type | Næste trin |
 |---|---|---|
-| 01 Screening - seneste besøg | Screening, ét svar | "I dag" og "I går" → 01B. Øvrige → screeningafslutning |
-| 01B Erindring | Ét svar | 02 |
-| 02 Besøgets mål | Åbent | 03 |
+| 01 Screening - seneste besøg | Screening, ét svar | "I dag" og "I går" → 03. Øvrige → screeningafslutning |
 | 03 Primært formål | Ét svar | 04 |
 | 04 Anledning | Åbent | 05 |
 | 05 Enhed | Ét svar | 06 |
@@ -114,25 +112,6 @@ De to første svar har politikken `Approved`. De sidste tre har `End flow`. Tids
 Screeningafslutning:
 
 > Tak for din interesse. Denne undersøgelse handler om oplevelser fra i dag eller i går, så du behøver ikke besvare flere spørgsmål.
-
-### 01B Erindring
-
-**Hvor godt husker du dette besøg?**
-
-Det er helt i orden, hvis du ikke husker det hele.
-
-- Jeg husker det tydeligt
-- Jeg husker hovedtrækkene, men ikke alle detaljer
-- Jeg husker kun lidt
-- Jeg husker det næsten ikke
-
-Spørgsmålet ligger i selve testen (ikke i screeningen) og frasorterer ingen. Det bruges til at opdele og vægte svarene i analysen.
-
-### 02 Besøgets mål
-
-**Hvad ville du gerne ved det besøg?**
-
-Beskriv kort med dine egne ord. Skriv gerne seriens navn, hvis det handlede om en bestemt serie.
 
 ### 03 Primært formål
 
@@ -282,7 +261,7 @@ Samme tekst ved normal afslutning og ved "Nej" i 13A/13B:
 ## Analyse og begrænsninger
 
 - Kod hvert besøg efter rammeværkets seks dimensioner. Brug konkrete svar som belæg; udfyld ikke manglende oplysninger med antagelser.
-- Hold åbne beskrivelser af mål adskilt fra de efterfølgende hjulpne kategorier.
+- Der er ikke længere et åbent målspørgsmål (02 er fjernet). Målet fanges af 03 (hjulpet kategori) og af anledning (04) og behov (08/08B); tolk derfor ikke 03 som seerens egne ord om målet.
 - Sammenhold 08, 09, 10 og 14 for programsidebesøg. En høj vurdering alene dokumenterer ikke, at siden er kritisk.
 - Sammenhold 08 (behov med side) med 08B (behov uden side), så behov kan sammenlignes på tværs af de to veje. 09B viser, hvad seeren gjorde i stedet for at bruge siden; "ved ikke" er ikke evidens for, at siden var unødvendig.
 - Svaret "Siden gjorde det sværere for mig" i 10 markerer hindring og skal analyseres adskilt fra "Siden hjalp mig slet ikke".
@@ -296,7 +275,7 @@ Samme tekst ved normal afslutning og ved "Nej" i 13A/13B:
 ## Før udsendelse
 
 - Afstem med PM og UX, hvordan denne retning indgår i det samlede PCS-forløb. Surveyet spørger til besøg på alle enheder; det ændrer ikke i sig selv det tidligere platformsvalg for de observerede tests.
-- Pilotér spørgeforståelse, læsbarhed, længde og de foreløbige svarkategorier med målgruppen, herunder om deltagerne forstår forskellen på mål (02) og anledning (04). Teknisk preview erstatter ikke en respondentpilot.
+- Pilotér spørgeforståelse, læsbarhed, længde og de foreløbige svarkategorier med målgruppen, herunder om deltagerne forstår forskellen på formål (03) og anledning (04). Test også, hvor godt deltagerne husker besøget efter 1 og 5 dage. Teknisk preview erstatter ikke en respondentpilot.
 - Rekruttér også uden for programsiden, så rejser uden siden kan indgå.
 - Fastlæg rekruttering og ønsket bredde mellem serietyper, enheder og besøgsformål.
 - Åbn ikke deling eller udsend invitationer uden en særskilt beslutning.
