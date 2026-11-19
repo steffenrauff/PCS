@@ -2,6 +2,13 @@
 
 Nyeste øverst. Én beslutning pr. afsnit.
 
+## 2026-11-19: Preely-kladden justeres efter det fælles researchspørgsmål
+- **Kontekst:** Vurderingen af spørgerammen pegede på, at "slet ikke" i spørgsmålet om sidens hjælp ikke kan skelne mellem ingen hjælp og hindring, og at vejen uden programside manglede spørgsmål om behov og valg.
+- **Beslutning:** I Preely er spørgsmål 10 omformuleret til "Hvordan hjalp eller hindrede siden dig i det, du ville?" med svaret "Siden gjorde det sværere for mig". Vejen uden programside har fået 08B (behov) og 09B (hvorfor ikke en programside).
+- **Begrundelse:** Hindring skal være synlig i svarene, og rejser med og uden programside skal kunne sammenlignes.
+- **Konsekvens:** [Serie-surveykladden](../research/programside-serier-survey.md) er opdateret. Surveyet er stadig ikke udsendt og skal pilotteres, bl.a. for forskellen på mål og anledning.
+- **Kilde:** Brugerens bestilling i denne samtale, 2026-11-19.
+
 ## 2026-11-18: Fælles overordnet researchspørgsmål for programsider
 - **Kontekst:** Det tidligere surveyoplæg tog udgangspunkt i et screenshot og en situation, hvor seeren vurderer, om vedkommende vil afspille indholdet med det samme. Det dækkede ikke programsidens forskellige brugssituationer og seernes forskellige mål.
 - **Beslutning:** Projektets overordnede researchspørgsmål er: "I hvilke situationer bruger seerne programsiden, hvad forsøger de at opnå, og hvordan hjælper eller hindrer siden dem i at nå deres mål?" HS1 og HS2 er undersøgelsesspor under dette fælles spørgsmål.

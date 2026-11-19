@@ -1,6 +1,6 @@
 # Serier: behov og brugerrejser
 
-Status: researchkladde, ikke researchfund. Dokumenteret 2026-11-16.
+Status: researchkladde, ikke researchfund. Dokumenteret 2026-11-16, justeret 2026-11-19.
 
 Hører til: [undersøgelsesdesign](03-undersoegelsesdesign.md) og [beslutninger](../context/beslutninger.md).
 
@@ -10,6 +10,7 @@ Hører til: [undersøgelsesdesign](03-undersoegelsesdesign.md) og [beslutninger]
 - Denne offentlige version er godkendt til PCS uden Preely-link, workspace-navn eller interne projekt-, test-, spørgsmåls- og sessions-id'er.
 - Ved afslutning af opsætningen var både deltagerlink og paneldeling deaktiveret. Intet var sendt ud, og Preely viste 0 deltagere. Tekniske gennemløb foregik i preview, ikke som researchbesvarelser.
 - Denne fil dokumenterer opsætningen, men synkroniseres ikke automatisk med Preely.
+- 2026-11-19: Kladden er justeret efter sparringen om den nye overordnede framing (se [beslutning 2026-11-18](../context/beslutninger.md)): spørgsmål 10 skelner nu mellem hjælp og hindring, og vejen uden programside har fået to ekstra spørgsmål om behov og valg (08B og 09B). Deling er stadig slået fra, og der er ingen deltagere.
 - Platformreference: [Preelys vejledning om branching](https://preely.com/academy/branching/).
 
 ## Formål og afgrænsning
@@ -75,7 +76,9 @@ Numrene er interne labels i Preely, ikke et krav om synlige spørgsmålsnumre fo
 | 12A Resultat - med side | Ét svar | 13A |
 | 13A Mangler - med side | Branching | Ja / i tvivl → 14. Nej → tak og afslutning |
 | 06B Nej eller usikker | Ét svar | Begge svar → 07B |
-| 07B Rejse uden sikker side | Åbent | 12B |
+| 07B Rejse uden sikker side | Åbent | 08B |
+| 08B Behov uden side | Åbent | 09B |
+| 09B Hvorfor ikke programside | Åbent | 12B |
 | 12B Resultat - uden side | Ét svar | 13B |
 | 13B Mangler - uden side | Branching | Ja / i tvivl → 14. Nej → tak og afslutning |
 | 14 Uddyb mangler | Åbent | Tak og afslutning |
@@ -180,13 +183,14 @@ Beskriv de informationer eller muligheder, du brugte, og hvad du brugte dem til.
 
 ### 10 Sidens hjælp
 
-**I hvilken grad hjalp siden dig med det, du ville?**
+**Hvordan hjalp eller hindrede siden dig i det, du ville?**
 
-- Slet ikke
-- I mindre grad
-- I nogen grad
-- I høj grad
-- Fuldt ud
+- Siden gjorde det sværere for mig
+- Siden hjalp mig slet ikke
+- Siden hjalp mig i mindre grad
+- Siden hjalp mig i nogen grad
+- Siden hjalp mig i høj grad
+- Siden hjalp mig fuldt ud
 - Jeg havde ikke et bestemt mål på siden
 - Ved ikke
 
@@ -213,6 +217,18 @@ Beskriv de informationer eller muligheder, du brugte, og hvad du brugte dem til.
 **Hvordan gik du frem for at gøre det, du ville?**
 
 Beskriv kort, hvad du gjorde fra starten af besøget, til du stoppede eller begyndte at se noget.
+
+### 08B Behov uden side
+
+**Hvad havde du brug for at finde ud af eller kunne gøre for at komme videre med serien?**
+
+Hvis du ikke havde et bestemt behov, må du gerne skrive det.
+
+### 09B Hvorfor ikke programside
+
+**Hvis du ved det: Hvorfor åbnede du ikke en side for serien?**
+
+Skriv gerne, hvad du gjorde i stedet, eller at du ikke ved det.
 
 ### 12A / 12B Samlet resultat
 
@@ -254,6 +270,8 @@ Samme tekst ved normal afslutning og ved "Nej" i 13A/13B:
 - Kod hvert besøg efter rammeværkets seks dimensioner. Brug konkrete svar som belæg; udfyld ikke manglende oplysninger med antagelser.
 - Hold åbne beskrivelser af mål adskilt fra de efterfølgende hjulpne kategorier.
 - Sammenhold 08, 09, 10 og 14 for programsidebesøg. En høj vurdering alene dokumenterer ikke, at siden er kritisk.
+- Sammenhold 08 (behov med side) med 08B (behov uden side), så behov kan sammenlignes på tværs af de to veje. 09B viser, hvad seeren gjorde i stedet for at bruge siden; "ved ikke" er ikke evidens for, at siden var unødvendig.
+- Svaret "Siden gjorde det sværere for mig" i 10 markerer hindring og skal analyseres adskilt fra "Siden hjalp mig slet ikke".
 - Saml 12A/12B som samme analysemål, men bevar markeringen af vej. Gør tilsvarende for 13A/13B. Manglende svar fra den anden vej er strukturelt fravalg, ikke frafald.
 - Adskil "besøgte ikke" fra "usikker / husker ikke". Usikkerhed er ikke evidens for, at siden blev sprunget over.
 - Et besøg uden afspilning kan være vellykket, eksempelvis ved et afklaret fravalg eller en afklaret udgivelsesdato.
@@ -264,7 +282,7 @@ Samme tekst ved normal afslutning og ved "Nej" i 13A/13B:
 ## Før udsendelse
 
 - Afstem med PM og UX, hvordan denne retning indgår i det samlede PCS-forløb. Surveyet spørger til besøg på alle enheder; det ændrer ikke i sig selv det tidligere platformsvalg for de observerede tests.
-- Pilotér spørgeforståelse, læsbarhed, længde og de foreløbige svarkategorier med målgruppen. Teknisk preview erstatter ikke en respondentpilot.
+- Pilotér spørgeforståelse, læsbarhed, længde og de foreløbige svarkategorier med målgruppen, herunder om deltagerne forstår forskellen på mål (02) og anledning (04). Teknisk preview erstatter ikke en respondentpilot.
 - Rekruttér også uden for programsiden, så rejser uden siden kan indgå.
 - Fastlæg rekruttering og ønsket bredde mellem serietyper, enheder og besøgsformål.
 - Åbn ikke deling eller udsend invitationer uden en særskilt beslutning.
