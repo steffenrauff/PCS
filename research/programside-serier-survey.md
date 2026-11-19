@@ -117,10 +117,10 @@ Screeningafslutning:
 
 **Hvad beskriver bedst situationen, da du åbnede TV 2 Play?**
 
-- Jeg vidste præcis, hvad jeg ville se
-- Jeg havde en bestemt serie i tankerne, men skulle først finde ud af noget
-- Jeg havde nogle muligheder i tankerne
-- Jeg vidste ikke, hvad jeg ville se
+- Jeg vidste præcis, **hvilken serie jeg ville se**
+- Jeg havde **én bestemt serie i tankerne, men havde ikke besluttet mig for at se den**
+- Jeg overvejede **flere forskellige serier**
+- Jeg havde **ikke nogen bestemt serie i tankerne**
 - Noget andet
 - Husker ikke
 
@@ -269,7 +269,7 @@ Samme tekst ved normal afslutning og ved "Nej" i 13A/13B:
 ## Analyse og begrænsninger
 
 - Kod hvert besøg efter rammeværkets seks dimensioner. Brug konkrete svar som belæg; udfyld ikke manglende oplysninger med antagelser.
-- Der er ikke længere et åbent målspørgsmål (02 er fjernet), og 03 spørger til situationen ved start (vidste seeren, hvad hun ville se) frem for et formål. Målet fanges derfor indirekte af situation (03), anledning (04) og behov (08/08B). Tolk ikke 03 som seerens egne ord om målet.
+- Der er ikke længere et åbent målspørgsmål (02 er fjernet), og 03 spørger til situationen ved start (vidste seeren, hvilken serie hun ville se) frem for et formål. Målet fanges derfor indirekte af situation (03), anledning (04) og behov (08/08B). Tolk ikke 03 som seerens egne ord om målet.
 - Sammenhold 08, 09, 10 og 14 for programsidebesøg. 09 er nu hjulpet (flere valg), så den viser, hvilke dele af siden seeren brugte eller bemærkede, ikke hvad seeren brugte dem til; brug 08 og 14 til det. En høj vurdering i 10 dokumenterer ikke alene, at siden er kritisk.
 - Sammenhold 08 (behov med side) med 08B (behov uden side), så behov kan sammenlignes på tværs af de to veje. 09B viser, hvad seeren gjorde i stedet for at bruge siden; "ved ikke" er ikke evidens for, at siden var unødvendig.
 - Spørgsmål 10 har ikke en særskilt "gjorde det sværere"-mulighed. "Slet ikke" kan derfor betyde både ingen hjælp og hindring; hindring må aflæses af 14 og 13A.
