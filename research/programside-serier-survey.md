@@ -10,8 +10,8 @@ Hører til: [undersøgelsesdesign](03-undersoegelsesdesign.md) og [beslutninger]
 - Denne offentlige version er godkendt til PCS uden Preely-link, workspace-navn eller interne projekt-, test-, spørgsmåls- og sessions-id'er.
 - Ved afslutning af opsætningen var både deltagerlink og paneldeling deaktiveret. Intet var sendt ud, og Preely viste 0 deltagere. Tekniske gennemløb foregik i preview, ikke som researchbesvarelser.
 - Denne fil dokumenterer opsætningen, men synkroniseres ikke automatisk med Preely.
-- 2026-11-19: Kladden er justeret efter sparringen om den nye overordnede framing (se [beslutning 2026-11-18](../context/beslutninger.md)): spørgsmål 10 skelner nu mellem hjælp og hindring, og vejen uden programside har fået to ekstra spørgsmål om behov og valg (08B og 09B). Deling er stadig slået fra, og der er ingen deltagere.
-- 2026-11-19 (senere): Tidsvinduet er strammet til "I dag" og "I går". Et foreslået erindringsspørgsmål (01B) og det åbne målspørgsmål (02) blev oprettet og igen fjernet samme dag. 01 er derfor fulgt direkte af 03; numrene er interne labels og er ikke omnummereret. Derefter er 03 omformuleret til et situationsspørgsmål, 09 er blevet et flervalgsspørgsmål om, hvilke dele af siden der blev brugt, og 10 er tilbage til den oprindelige skala uden "gjorde det sværere"-svaret. Lucid-tabellen "Programside-serie-survey" er opdateret tilsvarende.
+- 2026-11-19: Dokumentet er synkroniseret med Preely-versionen pr. 2026-11-19 kl. 13.30. Den er kortere end den tidligere kladde: B-vejen (06B, 07B, 08B, 09B, 12A/12B, 13B og 14) findes ikke længere, og tidsvinduet er "I dag" og "I går". Preely er den gældende kilde; mellemversioner fra samme dag er ikke dokumenteret her, men fremgår af [beslutningslog](../context/beslutninger.md). Deling er stadig slået fra, og der er ingen deltagere.
+- Ved senere ændringer i Preely skal denne fil og Lucid-tabellen "Programside-serie-survey" opdateres eksplicit.
 - Platformreference: [Preelys vejledning om branching](https://preely.com/academy/branching/).
 
 ## Formål og afgrænsning
@@ -27,7 +27,7 @@ Dette er et andet undersøgelsesdesign end det tidligere [billedbaserede surveys
 - Arbejdsafgrænsningen omfatter fiktionsserier, dokumentarserier og realityserier.
 - Film, sport, live og nyheder er udenfor.
 - Enheden for analysen er ét konkret serierelateret besøg i dag eller i går.
-- Rejser både med og uden programsiden indgår. Ved flere programsider bruges den senest besøgte.
+- Rejser både med og uden programsiden skal kunne indgå, men i den nuværende Preely-version er forgreningen ved "Nej / usikker" ikke sat op (se routing nedenfor).
 - Der vises ikke et screenshot i denne version. Det tidligere billede af *Spillet* var materiale til et andet, billedbaseret undersøgelsesdesign.
 - Tidligere fiktive interviewfund er illustrative hypoteser, ikke evidens. De er ikke gemt som fund her.
 
@@ -47,55 +47,50 @@ Det genbrugelige er strukturen. Behovskategorier fra serier er ikke på forhånd
 ## Faktisk Preely-opsætning
 
 - Sprog: dansk.
-- Almindelige spørgsmål: `Open-ended question` eller `Multiple choice` med ét svar.
+- Almindelige spørgsmål: `Open-ended question` eller `Multiple choice`. Spørgsmål 09 tillader flere svar; de øvrige flervalg tillader ét svar.
 - Screening: separate godkendelsesregler pr. svar.
-- Forgrening: `Branching` med to svarknapper og spring frem eller afslutning.
+- Forgrening: ét `Branching`-spørgsmål (06) med to svarknapper.
 - Demografiske standardspørgsmål: deaktiveret.
 - Ingen respondentbilleder eller klikopgaver.
-- De følgende afvigelser fra det oprindelige udkast blev godkendt af brugeren:
-  - Spørgsmålet om programsidebesøg har "Ja" og "Nej / usikker". Et efterfølgende spørgsmål adskiller nej og usikker på den relevante vej.
-  - Det sidste spørgsmål er delt i "Manglede du noget?" og et fælles fritekstfelt for "Ja / i tvivl". "Nej" afslutter.
-- Spørgsmålet om samlet resultat og spørgsmålet om mangler findes i hver sin kopi på de to veje. Deltageren ser kun én kopi af hvert spørgsmål.
+- Rækkefølgen er målt som afstand fra besøget: situation og anledning, enhed, om programsiden blev åbnet, og derefter spørgsmål om siden.
 
 ### Rækkefølge og routing
 
-Numrene er interne labels i Preely, ikke et krav om synlige spørgsmålsnumre for deltagerne.
+Numrene er interne labels i Preely, ikke et krav om synlige spørgsmålsnumre for deltagerne. Numrene er ikke omnummereret, efter spørgsmål er fjernet (der er fx ingen 02, 12A, 12B).
 
 | Label | Type | Næste trin |
 |---|---|---|
 | 01 Screening - seneste besøg | Screening, ét svar | "I dag" og "I går" → 03. Øvrige → screeningafslutning |
-| 03 Primært formål (Preely-label; nu situationsspørgsmål) | Ét svar | 04 |
+| 03 Primært formål (Preely-label; spørgsmålet handler nu om situationen ved start) | Ét svar | 04 |
 | 04 Anledning | Åbent | 05 |
 | 05 Enhed | Ét svar | 06 |
-| 06 Programside besøgt | Branching | Ja → 07. Nej / usikker → 06B |
+| 06 Programside besøgt | Branching | Ja → fortsæt til 07. Nej / usikker → **ingen routing sat** |
 | 07 Titel og vej ind | Åbent | 08 |
 | 08 Behov på siden | Åbent | 09 |
 | 09 Brug af siden | Flere svar | 10 |
 | 10 Sidens hjælp | Ét svar | 11 |
-| 11 Næste handling | Ét svar | 12A |
-| 12A Resultat - med side | Ét svar | 13A |
-| 13A Mangler - med side | Branching | Ja / i tvivl → 14. Nej → tak og afslutning |
-| 06B Nej eller usikker | Ét svar | Begge svar → 07B |
-| 07B Rejse uden sikker side | Åbent | 08B |
-| 08B Behov uden side | Åbent | 09B |
-| 09B Hvorfor ikke programside | Åbent | 12B |
-| 12B Resultat - uden side | Ét svar | 13B |
-| 13B Mangler - uden side | Branching | Ja / i tvivl → 14. Nej → tak og afslutning |
-| 14 Uddyb mangler | Åbent | Tak og afslutning |
+| 11 Næste handling | Ét svar | 13A |
+| 13A Mangler - med side | Åbent | Tak og afslutning |
 
-13A springer over hele B-forløbet. Deltagere med et bekræftet programsidebesøg får derfor ikke spørgsmålene til dem uden eller med usikkert besøg.
+**Åben fejl i Preely:** Knappen "Nej / usikker" i 06 har ikke fået en handling (Button 2 står på "Choose"). Deltagere, der ikke åbnede en programside, har derfor ingen defineret vej. Det skal afklares, før surveyet kan udsendes: enten en vej uden programside, eller at de afsluttes.
 
 ## Tekst i surveyet
 
 ### Velkomst
 
-Titel: **Sidste gang du brugte TV 2 Play i forbindelse med en serie**
+Titel: **Fortæl om sidste gang du brugte TV 2 Play til en serie**
 
-> Vi vil gerne forstå, hvad du har brug for, når du bruger TV 2 Play i forbindelse med serier.
+> Vi vil gerne forstå, hvad du har brug for, når du finder, undersøger eller ser serier på TV 2 Play.
 >
-> Tænk på den seneste gang, du ville finde, undersøge eller se en serie. Det er lige så relevant, hvis du ikke endte med at se noget.
+> Tænk på den seneste konkrete gang, du brugte TV 2 Play til en serie. Det er også relevant, hvis du ikke endte med at se noget.
 >
-> Her tæller både fiktionsserier, dokumentarserier og realityserier med. Besvar spørgsmålene ud fra det konkrete besøg, ikke hvad du normalt gør.
+> Fiktion, dokumentar og reality tæller alle med. Svar ud fra den konkrete gang og ikke ud fra, hvad du plejer at gøre.
+>
+> Du får spørgsmål om, hvad du ville, hvad du gjorde undervejs, og hvordan det gik. Det tager ca. 3–5 minutter at svare.
+>
+> Tak for hjælpen.
+>
+> Mvh Steffen fra TV 2
 
 ### 01 Screening - seneste besøg
 
@@ -139,31 +134,26 @@ Beskriv kort, hvad der satte besøget i gang.
 - Tablet
 - Computer
 - Anden enhed
-- Flere enheder
 - Husker ikke
 
 ### 06 Programside besøgt
 
 **Åbnede du under besøget en side for en bestemt serie?**
 
-Vi mener siden med information om serien og eksempelvis sæsoner, afsnit og en afspilningsknap. Ikke forsiden eller selve videoafspilleren.
+Det vil sige siden, hvor du fx kan finde information om serien, sæsoner og afsnit og starte afspilning. Vi mener ikke forsiden eller selve videoafspilleren.
 
-- Ja → 07
-- Nej / usikker → 06B
+- Ja → fortsæt til 07
+- Nej / usikker → ingen routing sat (se åben fejl ovenfor)
 
 ### 07 Titel og vej ind
 
-**Hvilken serie var siden for, og hvordan kom du ind på den?**
-
-Hvis du åbnede flere seriesider under besøget, skal de næste spørgsmål handle om den sidste, du åbnede.
-
-Skriv gerne, hvad du gjorde lige inden. Hvis du ikke husker seriens navn, kan du beskrive den.
+**Hvordan kom du ind på den sidste serieside, du åbnede?**
 
 ### 08 Behov på siden
 
-**Hvad ville du finde ud af eller gøre, da du kom ind på siden?**
+**Hvad ville du finde ud af eller gøre på siden?**
 
-Hvis du ikke havde et bestemt formål med at åbne siden, må du gerne skrive det.
+Hvis du ikke havde et bestemt formål med at åbne siden, kan du også skrive det.
 
 ### 09 Brug af siden
 
@@ -178,14 +168,13 @@ Vælg gerne flere (Preely: `Multiple choice` med flere svar tilladt).
 - Sæsoner
 - Afsnit
 - Information om nye eller kommende afsnit
-- Medvirkende
 - Mulighed for at gemme/min liste
 - Andet
 - Husker ikke
 
 ### 10 Sidens hjælp
 
-**I hvilken grad hjalp siden dig med det, du ville?**
+**Hvor meget hjalp siden dig med det, du ville?**
 
 - Slet ikke
 - I mindre grad
@@ -206,74 +195,26 @@ Vælg gerne flere (Preely: `Multiple choice` med flere svar tilladt).
 - Noget andet
 - Husker ikke
 
-### 06B Nej eller usikker
+### 13A Mangler - med side
 
-**Du svarede “Nej / usikker”. Hvilket svar beskriver bedst dit besøg?**
+**Manglede du noget undervejs, som kunne have hjulpet dig videre?**
 
-- Jeg besøgte ikke en side for en bestemt serie
-- Jeg er usikker / husker ikke, om jeg besøgte en side for en bestemt serie
-
-### 07B Rejse uden sikker side
-
-**Hvordan gik du frem for at gøre det, du ville?**
-
-Beskriv kort, hvad du gjorde fra starten af besøget, til du stoppede eller begyndte at se noget.
-
-### 08B Behov uden side
-
-**Hvad havde du brug for at finde ud af eller kunne gøre for at komme videre med serien?**
-
-Hvis du ikke havde et bestemt behov, må du gerne skrive det.
-
-### 09B Hvorfor ikke programside
-
-**Hvis du ved det: Hvorfor åbnede du ikke en side for serien?**
-
-Skriv gerne, hvad du gjorde i stedet, eller at du ikke ved det.
-
-### 12A / 12B Samlet resultat
-
-Samme ordlyd i de to Preely-elementer:
-
-**Fik du ved besøget gjort det, du oprindeligt ville?**
-
-- Ja
-- Delvist
-- Nej
-- Mit formål ændrede sig undervejs
-- Ved ikke
-
-### 13A / 13B Mangler
-
-Samme ordlyd i de to Preely-elementer:
-
-**Var der noget, du manglede at vide eller kunne gøre undervejs?**
-
-Hvis du er i tvivl, kan du vælge “Ja / i tvivl” og beskrive det på næste side.
-
-- Ja / i tvivl → 14
-- Nej → tak og afslutning
-
-### 14 Uddyb mangler
-
-**Hvad manglede du at vide eller kunne gøre undervejs?**
-
-Beskriv gerne, hvad det var, og hvad du gjorde som følge af det. Hvis du er i tvivl, må du gerne beskrive din usikkerhed.
+Beskriv gerne, hvad du manglede at vide eller kunne gøre. Hvis du ikke manglede noget, kan du springe spørgsmålet over.
 
 ### Tak og afslutning
 
-Samme tekst ved normal afslutning og ved "Nej" i 13A/13B:
-
-> Tak for din hjælp. Dine svar hjælper os med at forstå, hvad brugerne har brug for i forskellige situationer omkring serier.
+> Tak for din tid og for at dele dine erfaringer med os. Det hjælper os med at gøre TV 2 Play bedre.
+>
+> Mvh. Steffen
 
 ## Analyse og begrænsninger
 
 - Kod hvert besøg efter rammeværkets seks dimensioner. Brug konkrete svar som belæg; udfyld ikke manglende oplysninger med antagelser.
-- Der er ikke længere et åbent målspørgsmål (02 er fjernet), og 03 spørger til situationen ved start (vidste seeren, hvilken serie hun ville se) frem for et formål. Målet fanges derfor indirekte af situation (03), anledning (04) og behov (08/08B). Tolk ikke 03 som seerens egne ord om målet.
-- Sammenhold 08, 09, 10 og 14 for programsidebesøg. 09 er nu hjulpet (flere valg), så den viser, hvilke dele af siden seeren brugte eller bemærkede, ikke hvad seeren brugte dem til; brug 08 og 14 til det. En høj vurdering i 10 dokumenterer ikke alene, at siden er kritisk.
-- Sammenhold 08 (behov med side) med 08B (behov uden side), så behov kan sammenlignes på tværs af de to veje. 09B viser, hvad seeren gjorde i stedet for at bruge siden; "ved ikke" er ikke evidens for, at siden var unødvendig.
-- Spørgsmål 10 har ikke en særskilt "gjorde det sværere"-mulighed. "Slet ikke" kan derfor betyde både ingen hjælp og hindring; hindring må aflæses af 14 og 13A.
-- Saml 12A/12B som samme analysemål, men bevar markeringen af vej. Gør tilsvarende for 13A/13B. Manglende svar fra den anden vej er strukturelt fravalg, ikke frafald.
+- Der er ikke længere et åbent målspørgsmål (02 er fjernet), og 03 spørger til situationen ved start (vidste seeren, hvilken serie hun ville se) frem for et formål. Målet fanges derfor indirekte af situation (03), anledning (04) og behov (08). Tolk ikke 03 som seerens egne ord om målet.
+- Sammenhold 08, 09, 10 og 13A for programsidebesøg. 09 er hjulpet (flere valg) og viser, hvilke dele af siden seeren brugte eller bemærkede, ikke hvad seeren brugte dem til; brug 08 og 13A til det. En høj vurdering i 10 dokumenterer ikke alene, at siden er kritisk.
+- Der er ingen spørgsmål om samlet resultat (hvor godt seeren nåede sit mål) og ingen vej for besøg uden programside. Det betyder, at surveyet i den nuværende form ikke kan besvare, om seeren nåede sit mål, eller hvordan behovet blev dækket uden siden. Se "Før udsendelse".
+- Spørgsmål 10 har ikke en særskilt "gjorde det sværere"-mulighed. "Slet ikke" kan derfor betyde både ingen hjælp og hindring; hindring må aflæses af 13A.
+- Spørgsmål 07 spørger ikke længere efter seriens titel, og 09 har ikke længere "Medvirkende". Serietype kan derfor ikke analyseres ud fra besvarelserne alene.
 - Adskil "besøgte ikke" fra "usikker / husker ikke". Usikkerhed er ikke evidens for, at siden blev sprunget over.
 - Et besøg uden afspilning kan være vellykket, eksempelvis ved et afklaret fravalg eller en afklaret udgivelsesdato.
 - Materialet er selvrapportering. Det kan pege på bidrag og barrierer, men beviser ikke nødvendighed eller årsagssammenhænge.
@@ -282,9 +223,10 @@ Samme tekst ved normal afslutning og ved "Nej" i 13A/13B:
 
 ## Før udsendelse
 
+- Sæt routing op for "Nej / usikker" i 06 i Preely, eller beslut, at de afsluttes. Afgør også, om spørgsmål om samlet resultat og om behov uden programside skal tilbage (de blev fjernet i Preely 2026-11-19).
 - Afstem med PM og UX, hvordan denne retning indgår i det samlede PCS-forløb. Surveyet spørger til besøg på alle enheder; det ændrer ikke i sig selv det tidligere platformsvalg for de observerede tests.
 - Pilotér spørgeforståelse, læsbarhed, længde og de foreløbige svarkategorier med målgruppen, herunder om deltagerne forstår forskellen på formål (03) og anledning (04). Test også, hvor godt deltagerne husker besøget efter 1 og 5 dage. Teknisk preview erstatter ikke en respondentpilot.
-- Rekruttér også uden for programsiden, så rejser uden siden kan indgå.
+- Rekruttér også uden for programsiden, så rejser uden siden kan indgå (kræver, at vejen for "Nej / usikker" er sat op).
 - Fastlæg rekruttering og ønsket bredde mellem serietyper, enheder og besøgsformål.
 - Åbn ikke deling eller udsend invitationer uden en særskilt beslutning.
 - Ved senere ændringer i Preely skal denne fil og routingtabellen opdateres eksplicit.

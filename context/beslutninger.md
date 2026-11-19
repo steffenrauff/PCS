@@ -2,6 +2,13 @@
 
 Nyeste øverst. Én beslutning pr. afsnit.
 
+## 2026-11-19: Dokumentationen følger Preely-versionen pr. 13.30
+- **Kontekst:** Preely-surveyet blev ændret i Preely efter de foregående beslutninger i dag. Det er kortere: 06B, 07B, 08B, 09B, 12A, 12B, 13B og 14 findes ikke længere, 13A er et åbent spørgsmål, og tekster i 04-11 er omformuleret (fx 07 og 10). Der er ikke medvirkende i 09 og ikke "Flere enheder" i 05.
+- **Beslutning:** Preely er gældende kilde. [Serie-surveykladden](../research/programside-serier-survey.md) og Lucid-tabellen er synkroniseret til den.
+- **Begrundelse:** Dokumentationen skal vise det, der faktisk ligger i Preely.
+- **Konsekvens:** Surveyet har ingen routing for "Nej / usikker" i 06 og ingen spørgsmål om samlet resultat. Det skal afklares, før det kan udsendes. De tidligere beslutninger i dag om 08B, 09B og "gjorde det sværere" gælder ikke længere for det udsendte survey.
+- **Kilde:** Brugerens bekræftelse i denne samtale, 2026-11-19 ("ja"), efter gennemgang af Preely.
+
 ## 2026-11-19: Spørgsmål 03, 09 og 10 erstattet med brugerens formuleringer
 - **Kontekst:** Efter at 01B og 02 var fjernet, ville brugeren have bedre, mere konkrete spørgsmål om situation, brug og hjælp.
 - **Beslutning:** 03 er nu "Hvad beskriver bedst situationen, da du åbnede TV 2 Play?" med seks svar. 09 er nu flervalg: "Hvilke dele af siden brugte du eller lagde du mærke til?" med elleve svar. 10 er tilbage til "I hvilken grad hjalp siden dig med det, du ville?" uden svaret "Siden gjorde det sværere for mig".

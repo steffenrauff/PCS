@@ -10,7 +10,7 @@
 - Der findes relevante fund om enkelte situationer, fx at udforske indhold, komme ind fra mail eller Google, fortsætte en serie og tjekke adgang eller udløb. De er spredt på tværs af kilder og dækker ikke seerens samlede situation, mål og resultat.
 - Evidensen er ujævn. Nogle adfærdsmål er A, men flere fund er selvrapporterede (B), ekspertvurderinger eller hypoteser (C), og flere handler om Kommer snart-sider, forsider eller andre flader frem for den almindelige programside.
 - [Syntesen](../research/04-syntese.md) er endnu ikke udfyldt, og der ligger ingen gennemførte sessionsnoter ud over skabelonen i `research/sessions/`.
-- Preely-surveyet om serier er en kladde, ikke udsendt research. Det undersøger ét nyere besøg med eller uden programside og kan bidrage til det overordnede spørgsmål, men ikke kortlægge alle brugssituationer.
+- Preely-surveyet om serier er en kladde, ikke udsendt research. Det undersøger ét nyere besøg og kan bidrage til det overordnede spørgsmål, men ikke kortlægge alle brugssituationer. Forgreningen for besøg uden programside er ikke sat op i Preely, og spørgsmål om samlet resultat er fjernet.
 
 ## Vigtigste spørgsmål at få svar på
 

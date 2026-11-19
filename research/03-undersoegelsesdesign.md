@@ -2,7 +2,7 @@
 
 ## Ny surveykladde: serier og brugerrejser
 
-[Serier: behov og brugerrejser](programside-serier-survey.md) dokumenterer den oprettede Preely-kladde fra 2026-11-16 (justeret 2026-11-19). Den undersøger ét konkret serierelateret besøg med eller uden programside og bruger ingen screenshots. Den omfatter surveytekst, screening, forgreninger og et rammeværk v1.
+[Serier: behov og brugerrejser](programside-serier-survey.md) dokumenterer Preely-kladden pr. 2026-11-19 (synkroniseret 13.30). Den undersøger ét konkret serierelateret besøg og bruger ingen screenshots; forgreningen for besøg uden programside er endnu ikke sat op i Preely. Den omfatter surveytekst, screening og et rammeværk v1.
 
 Kladden er ikke udsendt og indeholder ingen researchfund. Det tidligere billedbaserede script nedenfor bevares. Den nye retning er valgt af brugeren; afstemning med PM og UX om det samlede forløb er ikke dokumenteret. Se [beslutning 2026-11-16](../context/beslutninger.md).
 
