@@ -2,6 +2,14 @@
 
 Nyeste øverst. Én beslutning pr. afsnit.
 
+## 2026-11-20: Kort variant af seriesurvey oprettet
+- **Kontekst:** Brugeren ønskede at skære ned på dækningen af hele brugerrejsen og spørge til ét konkret besøg, hvor en serie var relevant.
+- **Beslutning:** Opret en separat Preely-variant med seks hovedspørgsmål om serietitel, anledning til at åbne TV 2 Play, om seriesiden blev åbnet, hvad seeren gjorde dér, eventuelle mangler og mulighed for et kort interview. Der er ingen screener. Efter brugerens valg vises et obligatorisk felt med telefonnummer og ringetid kun efter Ja; Nej afslutter med en tak.
+- **Begrundelse:** Brugerens ønske om en kortere, konkret variant.
+- **Konsekvens:** Variationen dokumenteres i [serie-surveykladden](../research/programside-serier-survey.md) og [undersøgelsesdesignet](../research/03-undersoegelsesdesign.md). Preview af både Ja- og Nej-vejen er gennemgået, men testen er ikke udsendt; deltagerlink og paneldeling er deaktiveret, og der var ingen svar ved seneste kontrol. Demografiske standarddata er slået fra. Builderen viser en låsebesked, selv om indholdet blev gemt og preview kunne åbnes.
+- **Åbent før udsendelse:** Afklar formål, samtykke, adgang og opbevaring/sletning af kontaktoplysninger, før deling.
+- **Kilde:** Brugerens bestilling og valg om kun at vise kontaktfeltet efter Ja i denne samtale, 2026-11-20.
+
 ## 2026-11-19: Dokumentationen følger Preely-versionen pr. 13.30
 - **Kontekst:** Preely-surveyet blev ændret i Preely efter de foregående beslutninger i dag. Det er kortere: 06B, 07B, 08B, 09B, 12A, 12B, 13B og 14 findes ikke længere, 13A er et åbent spørgsmål, og tekster i 04-11 er omformuleret (fx 07 og 10). Der er ikke medvirkende i 09 og ikke "Flere enheder" i 05.
 - **Beslutning:** Preely er gældende kilde. [Serie-surveykladden](../research/programside-serier-survey.md) og Lucid-tabellen er synkroniseret til den.

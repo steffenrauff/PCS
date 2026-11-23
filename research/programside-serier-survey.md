@@ -1,8 +1,39 @@
 # Serier: behov og brugerrejser
 
-Status: researchkladde, ikke researchfund. Dokumenteret 2026-11-16, justeret 2026-11-19.
+Status: researchkladde, ikke researchfund. Dokumenteret 2026-11-16, justeret 2026-11-20.
 
 Hører til: [undersøgelsesdesign](03-undersoegelsesdesign.md) og [beslutninger](../context/beslutninger.md).
+
+## Kort variant: konkret serieoplevelse (2026-11-20)
+
+En særskilt, kort Preely-variant afgrænser undersøgelsen til ét konkret besøg, hvor en serie var relevant. Den har ingen screener og spørger ikke til hele brugerrejsen.
+
+### Spørgsmål
+
+1. **Hvilken konkret serie handlede dit seneste besøg om?** — åbent, frivilligt.
+2. **Hvad fik dig til at åbne TV 2 Play?** — åbent, frivilligt.
+3. **Åbnede du siden for serien?** — ét svar: Ja, Nej eller Husker ikke.
+4. **Hvad kan du huske, at du gjorde derinde?** — åbent, frivilligt.
+5. **Var der noget, du manglede eller havde svært ved?** — åbent, frivilligt.
+6. **Må vi kontakte dig til et kort interview om oplevelsen?** — Ja/Nej som forgreningsspørgsmål.
+
+Ved Ja fortsætter deltageren til et obligatorisk åbent felt: **Skriv dit telefonnummer og et tidspunkt, hvor jeg må ringe.** Ved Nej afsluttes surveyet med en tak. Kontaktfeltet vises altså kun efter Ja.
+
+### Velkomst og afslutning
+
+Velkomsten beder deltageren tænke på ét konkret besøg i TV 2 Play, hvor en serie var relevant, også hvis seriesiden ikke blev åbnet. Den angiver 2–3 minutter og siger, at spørgsmål kan springes over, når de ikke passer.
+
+Afslutningen takker for oplevelsen og siger, at deltagere, der har sagt ja til interview og skrevet telefonnummer og tidspunkt, bliver kontaktet.
+
+### Status og før udsendelse
+
+- Preely-testen hedder **Serier: konkret oplevelse (kort)**. Demografiske standarddata er slået fra.
+- Preview-flowet er gennemgået for både Ja- og Nej-vejen: Ja viser kontaktfeltet, Nej afslutter med en tak. Det er ikke en respondentpilot.
+- Preely viser en låsebesked i builderen, selv om indholdet blev gemt og kunne åbnes i preview. Det er ikke afklaret, om yderligere redigering er mulig.
+- Deltagerlink og paneldeling er deaktiveret; der var ingen svar ved seneste kontrol 2026-11-20. Surveyet er ikke udsendt.
+- Før deling skal formål, samtykke, adgang og opbevaring/sletning af telefonnumre afklares. Den nuværende tekst beskriver interviewkontakten, men ikke håndteringen af kontaktoplysninger.
+
+Denne korte variant er ikke det samme instrument som den længere surveyversion nedenfor.
 
 ## Preely og kildegrundlag
 

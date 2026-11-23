@@ -1,5 +1,11 @@
 # Undersøgelsesdesign
 
+## Kort surveyvariant: konkret serieoplevelse
+
+[Serier: konkret oplevelse (kort)](programside-serier-survey.md#kort-variant-konkret-serieoplevelse-2026-11-20) er en separat Preely-kladde med seks hovedspørgsmål om ét konkret seriebesøg og uden screener. Et obligatorisk kontaktfelt vises kun efter ja til interview; nej afslutter surveyet med en tak. Begge veje er gennemgået i preview. Testen er ikke udsendt, deling er deaktiveret, og der er ingen svar. Håndtering af kontaktdata skal afklares før deling.
+
+Varianten dækker ikke hele brugerrejsen og spørger ikke eksplicit, om seeren nåede sit mål. Den er derfor et afgrænset bidrag, ikke erstatning for det overordnede researchspørgsmål.
+
 ## Ny surveykladde: serier og brugerrejser
 
 [Serier: behov og brugerrejser](programside-serier-survey.md) dokumenterer Preely-kladden pr. 2026-11-19 (synkroniseret 13.30). Den undersøger ét konkret serierelateret besøg og bruger ingen screenshots; forgreningen for besøg uden programside er endnu ikke sat op i Preely. Den omfatter surveytekst, screening og et rammeværk v1.
