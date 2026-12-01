@@ -1,5 +1,6 @@
 # Surveyscript: hvilke oplysninger hjælper brugerne med at vurdere et program?
 
+**Testens navn:** Programside metadata brugerbehov
 **Status:** Udkast til afprøvning (2026-11-14). Ikke afstemt med PM og UX, og ikke afprøvet på deltagere. Felter markeret **[udfyld]** er åbne.
 **Hører til:** [03-undersoegelsesdesign.md](03-undersoegelsesdesign.md) · [02-researchspoergsmaal.md](02-researchspoergsmaal.md) (RQ0b, RQ2, RQ4) · beslutning 2026-11-12 i [../context/beslutninger.md](../context/beslutninger.md)
 **Længde:** Ca. 8-10 minutter.
@@ -23,20 +24,38 @@ Evidens: selvrapporteret (**B**). Surveyet viser, hvad deltagerne siger, de bem�
 - Samme log-in-tilstand på alle tre screenshots, så adgangsoplysninger ikke afviger.
 - Billederne må ikke indeholde noter, markeringer eller hentydninger til, hvad vi leder efter.
 
-**Modtagne screenshots (2026-11-14, ikke gemt i workspacet)**
+**Modtagne screenshots (taget 2026-11-14, gemt i workspacet 2026-11-30)**
 
-| Program | Det står på siden | Filnavn |
-|---|---|---|
-| Det næste træk | Magasiner · 1 sæson · "Ny episode på næste fredag" | `screencapture-play-tv2-dk-serie-det-naeste-traek-tv2play-…00_35_32.png` |
-| Spillet | Echo · Reality · 2 sæsoner | `screencapture-play-tv2-dk-serie-spillet-tv2echo-…00_32_57.png` |
-| Jomfruernes Ø | Echo · Reality · 1 sæson · "Ny episode på tirsdag" | `screencapture-play-tv2-dk-serie-jomfruernes-oe-tv2echo-…00_31_35.png` |
+| Program | Det står på siden | Knap | Fil |
+|---|---|---|---|
+| Det næste træk | Magasiner · 1 sæson · "Ny episode på næste fredag" | Afspil S2026:E1 | [survey-det-naeste-traek-mobil.png](../context/screenshots/survey-det-naeste-traek-mobil.png) |
+| Spillet | Echo · Reality · 2 sæsoner | Fortsæt (S2:E24) | [survey-spillet-mobil.png](../context/screenshots/survey-spillet-mobil.png) |
+| Jomfruernes Ø | Echo · Reality · 1 sæson · "Ny episode på tirsdag" | Afspil første episode | [survey-jomfruernes-oe-mobil.png](../context/screenshots/survey-jomfruernes-oe-mobil.png) |
+
+Originalfilnavne: `screencapture-play-tv2-dk-serie-{det-naeste-traek-tv2play | spillet-tv2echo | jomfruernes-oe-tv2echo}-2026-11-14-…png`.
+
+Observeret på billederne (kontrolleret 2026-11-30):
+- Alle tre er mobilbredde (ca. 285 px) og viser hele siden inkl. footer.
+- **Ulig log-in-/seertilstand:** Spillet viser "Fortsæt" og S2:E24 (seer med historik). De to andre viser "Afspil" fra begyndelsen. Det bryder kravet om samme tilstand.
+- **Spillet:** Browserens tilgængelighedsoverlays og markeringer ligger over "Andre så også" og footeren.
+- Ingen af siderne er fiktion.
 
 Før de bruges, skal følgende afklares eller rettes:
 - **Ingen fiktionsserie.** To af siderne er reality (Spillet, Jomfruernes Ø), og den tredje er et magasin. Kontekstspørgsmålet (fiktion mod underholdning) kan ikke besvares uden en fiktionsside. **[udfyld: udskift én reality-side med en fiktionsserie, eller ændr spørgsmålet]**
 - **Er Det næste træk en VODcast?** Siden viser "Magasiner". **[udfyld: bekræft med PM]**
 - **Spillet-screenshottet har browserværktøjer synlige.** Tilgængelighedsfelter og markeringer ligger hen over siden. Tag det om uden dem.
 - **Layoutet er smalt (mobilvisning).** Det passer ikke med aftalt scope (desktop-web og iOS-app, beslutning 2026-11-07). **[udfyld: bekræft platform]**
+- **Ulig seertilstand.** Spillet viser "Fortsæt"/S2:E24, de andre "Afspil". **[udfyld: tag alle tre om fra samme konto/tilstand, fx uden afspilningshistorik]**
 - **Samme udsnit på alle tre.** Skær fra toppen til og med "Om [program]". Footeren med kanaler og kategorier udelades. Siderne har forskellig længde, så brug samme afgrænsning.
+
+Beskårne versioner (fra toppen til og med "Om [program]", footer udeladt): `survey-*-mobil-udsnit.png` i [context/screenshots/](../context/screenshots). Spillet-udsnittet har stadig tilgængelighedsoverlayet over "Andre så også".
+
+**Preely (2026-11-30):** Scriptet er bygget i testen "Programside metadata brugerbehov" ([beslutning](../context/beslutninger.md)). Ikke delt, ingen svar. Afvigelser fra scriptet:
+- A3 kan ikke begrænses til højst to valg i Preely, og "Ingen af disse"/"Ved ikke" udelukker ikke de andre. Kun ordlyden styrer det.
+- Siderne vises i fast rækkefølge og ikke randomiseret.
+- Hver side vises i 20 sekunder (brugerens valg), ikke "så længe du har lyst".
+- Prototypen bruger stadig de oprindelige, ubeskårne billeder. De beskårne skal erstattes via Replace under Edit prototype.
+- Samtykketekst og dataopbevaring står ikke i velkomsten ([udfyld] ovenfor).
 
 **Visning og rækkefølge**
 - Én side ad gangen. Billedet er synligt, mens deltageren svarer på A1-A4 (og A5, hvis den tages med).

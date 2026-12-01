@@ -2,6 +2,14 @@
 
 Nyeste øverst. Én beslutning pr. afsnit.
 
+## 2026-11-30: Preely-testen "Programside metadata brugerbehov" udbygget efter surveyscriptet
+- **Kontekst:** En kladde fra 12. nov. lå allerede i Preely (tre sider, A1 kun på side 1, A3 som "vælg alle"). Brugeren valgte at udbygge den, så den matcher [survey-script.md](../research/survey-script.md), og at beholde 20 sekunders visning.
+- **Beslutning:** B1-B3 før første side. Pr. side A1-A5 (A1 og A2 valgfri, A3-A5 obligatoriske). C1-C2 til sidst (valgfri). A3 har scriptets 11 svarmuligheder inkl. "Ingen af disse" og "Ved ikke". B4 er ikke med. A5 er med (fem trin med tekst).
+- **Begrundelse:** Scriptet er designet til at besvare RQ0b, RQ2 og RQ4, og kladden manglede baggrund, kontrolvariabel, sikkerhed og afsluttende spørgsmål.
+- **Konsekvens:** Preely kan ikke begrænse A3 til højst to valg eller gøre "Ingen af disse"/"Ved ikke" gensidigt udelukkende. Det styres kun af ordlyden, så svar med flere end to valg skal håndteres i analysen. Rækkefølgen af de tre sider er fast (Jomfruernes Ø, Spillet, Det næste træk), ikke randomiseret. Testen er ikke delt og har ingen svar.
+- **Åbent før udsendelse:** De beskårne billeder (`context/screenshots/survey-*-mobil-udsnit.png`) er ikke uploadet til Preelys prototype. Se åbne punkter i survey-script.md (fiktionsside, platform, seertilstand, samtykketekst, rekruttering).
+- **Kilde:** Brugerens valg i denne samtale, 2026-11-30.
+
 ## 2026-11-20: Kort variant af seriesurvey oprettet
 - **Kontekst:** Brugeren ønskede at skære ned på dækningen af hele brugerrejsen og spørge til ét konkret besøg, hvor en serie var relevant.
 - **Beslutning:** Opret en separat Preely-variant med seks hovedspørgsmål om serietitel, anledning til at åbne TV 2 Play, om seriesiden blev åbnet, hvad seeren gjorde dér, eventuelle mangler og mulighed for et kort interview. Der er ingen screener. Efter brugerens valg vises et obligatorisk felt med telefonnummer og ringetid kun efter Ja; Nej afslutter med en tak.

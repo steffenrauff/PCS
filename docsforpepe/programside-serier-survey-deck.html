@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programside-serier-survey — status og næste beslutning</title>
+  <style>
+    :root {
+      --bg: #000523;
+      --panel: #FFFFFF;
+      --panel-2: #F4F4F8;
+      --border: #D8D8E2;
+      --text: #000523;
+      --muted: #5D6078;
+      --red: #F0281E;
+      --red-soft: #FFF0EE;
+      --blue: #1D1890;
+      --lavender: #A496F9;
+      --green: #6D8F7A;
+      --amber: #B24F45;
+      --sans: "TV 2", Arial, sans-serif;
+      --serif: "TV 2 Bold", Arial, sans-serif;
+      --mono: "TV 2", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck { width: 100%; height: 100%; position: relative; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      grid-template-rows: auto 1fr auto;
+      padding: 32px 48px 22px;
+      opacity: 1;
+    }
+    .slide.active { display: grid; }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 30px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brandmark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      overflow: hidden;
+    }
+    .brandmark svg { width: 100%; height: 100%; display: block; }
+
+    .content { min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1 {
+      max-width: 980px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(44px, 5vw, 72px);
+      line-height: .98;
+      letter-spacing: -.035em;
+      font-weight: 500;
+    }
+    h2 {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(34px, 3.6vw, 56px);
+      line-height: 1;
+      letter-spacing: -.025em;
+      font-weight: 500;
+    }
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 14px;
+      border-radius: 2px;
+      background: var(--red);
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 700;
+      padding: 7px 10px;
+      text-transform: uppercase;
+    }
+    .lede {
+      max-width: 820px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: clamp(17px, 1.7vw, 24px);
+      line-height: 1.45;
+    }
+
+    .footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 38px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .source { max-width: 72%; line-height: 1.45; }
+    .nav { display: flex; align-items: center; gap: 14px; }
+    button {
+      border: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .nav-button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--text);
+      transition: border-color .15s, background .15s;
+    }
+    .nav-button:hover { border-color: var(--blue); background: var(--panel-2); }
+    .dots { display: flex; gap: 7px; }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      padding: 0;
+    }
+    .dot.active { width: 20px; border-radius: 6px; background: var(--red); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .status-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      padding: 28px;
+    }
+    .status-number {
+      display: block;
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: 92px;
+      line-height: .85;
+      margin-bottom: 18px;
+    }
+    .status-label { color: var(--muted); font-size: 16px; }
+    .status-rule {
+      height: 1px;
+      background: var(--border);
+      margin: 22px 0;
+    }
+    .status-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+    .status-row + .status-row { margin-top: 10px; }
+    .status-row strong { color: var(--amber); font-weight: 700; }
+
+    .question-stack {
+      display: grid;
+      gap: 0;
+      margin-top: 22px;
+    }
+    .question {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .question-title {
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .question p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .step {
+      min-height: 280px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 18px;
+      cursor: pointer;
+      transition: transform .15s, border-color .15s, background .15s;
+      position: relative;
+    }
+    .step:hover, .step.active {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+      background: #12243d;
+    }
+    .step-number {
+      display: block;
+      color: var(--red);
+      font-family: var(--mono);
+      font-size: 11px;
+      margin-bottom: 42px;
+    }
+    .step h3 { margin: 0 0 10px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .detail {
+      min-height: 70px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(82,185,255,.07);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .flow {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      padding: 24px;
+    }
+    .flow-title { color: var(--muted); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+    .route {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .route-node {
+      flex: 1;
+      min-height: 72px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      font-size: 13px;
+    }
+    .route-node.yes { border-color: rgba(120,198,154,.6); }
+    .route-node.no { border-color: rgba(240,77,100,.6); }
+    .arrow { color: var(--muted); }
+    .branch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .gap-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 18px;
+    }
+    .gap-card.alert {
+      border-color: rgba(240,77,100,.55);
+      background: var(--red-soft);
+    }
+    .gap-card h3 { margin: 0 0 8px; font-size: 15px; }
+    .gap-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      padding: 5px 8px;
+      background: rgba(82,185,255,.12);
+      color: var(--blue);
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .tag.red { background: rgba(240,77,100,.12); color: var(--red); }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .check {
+      min-height: 118px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-content: start;
+    }
+    .check .icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .check.done .icon { background: rgba(120,198,154,.15); color: var(--green); }
+    .check.next .icon { background: rgba(243,201,105,.15); color: var(--amber); }
+    .check h3 { margin: 1px 0 6px; font-size: 15px; }
+    .check p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.42; }
+
+    .decision {
+      max-width: 780px;
+      margin-top: 22px;
+      background: rgba(240,77,100,.08);
+      padding: 16px 18px;
+      font-size: 16px;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-top: 24px;
+    }
+    .count-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .count-card .number {
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: 108px;
+      line-height: .78;
+      margin: 18px 0 20px;
+    }
+    .count-card .label {
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .method-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      padding: 20px 24px;
+    }
+    .method-list ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .method-list li {
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .method-list li strong { color: var(--text); }
+    .method-note {
+      margin-top: 12px;
+      background: rgba(243,201,105,.08);
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .journey-model {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .model-node {
+      min-height: 64px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+    .model-arrow {
+      color: var(--blue);
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .framework-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .framework-card {
+      min-height: 340px;
+      border: 1px solid #D8D8E2;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(0,5,35,.06);
+    }
+    .framework-card.accent-1 { border-top: 1px solid #D8D8E2; }
+    .framework-card.accent-2 { border-top: 1px solid #D8D8E2; }
+    .framework-card.accent-3 { border-top: 1px solid #D8D8E2; }
+    .framework-number {
+      color: #F0281E;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 42px;
+      line-height: 1;
+    }
+    .framework-card h3 {
+      margin: 26px 0 12px;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 22px;
+    }
+    .framework-card p {
+      margin: 0;
+      color: #5D6078;
+      font-size: 14px;
+      line-height: 1.48;
+    }
+    .framework-card .elements {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #D8D8E2;
+      color: #000523;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .clarity-scale {
+      margin-top: 30px;
+      padding: 0 20px;
+    }
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 19px;
+      margin-bottom: 14px;
+    }
+    .scale-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #A496F9;
+      position: relative;
+    }
+    .scale-track::before,
+    .scale-track::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border: 4px solid #FFFFFF;
+      border-radius: 50%;
+      background: #F0281E;
+      transform: translateY(-50%);
+      box-shadow: 0 0 0 1px #D8D8E2;
+    }
+    .scale-track::before { left: -2px; }
+    .scale-track::after { right: -2px; }
+    .clarity-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 28px;
+    }
+    .clarity-side {
+      display: grid;
+      gap: 0;
+    }
+    .clarity-side:first-child {
+      border-right: 1px solid #D8D8E2;
+      padding-right: 48px;
+    }
+    .clarity-heading {
+      margin-bottom: 12px;
+      color: #5D6078;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .clarity-row {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      border-top: 1px solid #D8D8E2;
+      color: #000523;
+      font-size: 17px;
+    }
+
+    .situation-grid {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 40px;
+      align-items: stretch;
+      margin-top: 20px;
+    }
+    .situation-stat {
+      border: 1px solid #D8D8E2;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px rgba(0,5,35,.06);
+    }
+    .situation-stat .big-number {
+      color: #F0281E;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 72px;
+      line-height: .9;
+      margin: 4px 0 10px;
+    }
+    .situation-stat h3 {
+      margin: 0 0 10px;
+      color: #000523;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+    .situation-stat p {
+      margin: 0;
+      color: #5D6078;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .situation-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .situation-list li {
+      position: relative;
+      margin: 9px 0;
+      padding-left: 16px;
+      color: #000523;
+      font-size: 13px;
+      line-height: 1.42;
+    }
+    .situation-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #F0281E;
+    }
+    .open-situation {
+      border-top: 1px solid #D8D8E2;
+      padding-top: 14px;
+    }
+    .open-situation h3 {
+      margin: 0 0 12px;
+      color: #000523;
+      font-size: 20px;
+    }
+    .open-situation ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .open-situation li {
+      min-height: 46px;
+      border: 1px solid #D8D8E2;
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 10px 12px;
+      color: #000523;
+      font-size: 13px;
+      line-height: 1.35;
+      box-shadow: 0 6px 18px rgba(0,5,35,.04);
+    }
+
+    .category-flow {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .category-card {
+      min-height: 310px;
+      border: 1px solid #D8D8E2;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,5,35,.06);
+    }
+    .category-card.green,
+    .category-card.yellow,
+    .category-card.blue { border-top: 1px solid #D8D8E2; }
+    .category-kicker {
+      display: inline-block;
+      border-radius: 2px;
+      background: #F0281E;
+      color: #FFFFFF;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 10px;
+      line-height: 1.35;
+      padding: 6px 8px;
+    }
+    .category-card h3 {
+      margin: 16px 0 8px;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 21px;
+      line-height: 1.18;
+    }
+    .category-card p {
+      margin: 0;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.28;
+    }
+    .category-card .examples {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #D8D8E2;
+      color: #5D6078;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .category-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1D1890;
+      font-size: 24px;
+    }
+    .need-block {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #D8D8E2;
+    }
+    .need-block strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #000523;
+      font-size: 13px;
+    }
+    .need-block span {
+      display: block;
+      color: #5D6078;
+      font-size: 12px;
+      line-height: 1.42;
+    }
+    .need-primary-inline {
+      display: inline-block;
+      margin-top: 10px;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 11px;
+    }
+
+    .next-action-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-top: 20px;
+    }
+    .next-action-stat {
+      border: 1px solid #D8D8E2;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px rgba(0,5,35,.06);
+    }
+    .next-action-stat .big-number {
+      color: #F0281E;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 92px;
+      line-height: .85;
+      margin: 8px 0 16px;
+    }
+    .next-action-stat h3 {
+      margin: 0;
+      color: #000523;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .next-action-stat .percent {
+      display: inline-block;
+      margin-top: 16px;
+      color: #5D6078;
+      font-size: 13px;
+    }
+    .next-action-insight {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+    }
+    .observation-box,
+    .research-question-box {
+      border: 1px solid #D8D8E2;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 18px 20px;
+    }
+    .observation-box h3,
+    .research-question-box h3 {
+      margin: 0 0 10px;
+      color: #000523;
+      font-size: 14px;
+    }
+    .observation-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #000523;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .observation-box li { margin: 7px 0; }
+    .research-question-box {
+      background: #F4F4F8;
+      border-left: 8px solid #1D1890;
+    }
+    .research-question-box p {
+      margin: 0;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .summary-flow {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .summary-card {
+      min-height: 230px;
+      border: 1px solid #D8D8E2;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,5,35,.06);
+    }
+    .summary-card h3 {
+      margin: 0 0 10px;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 20px;
+    }
+    .summary-card p {
+      margin: 0 0 14px;
+      color: #5D6078;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+    .summary-role {
+      display: inline-block;
+      border-top: 1px solid #D8D8E2;
+      padding-top: 12px;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 18px;
+    }
+    .summary-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1D1890;
+      font-size: 24px;
+    }
+    .main-conclusion {
+      margin-top: 18px;
+      border-radius: 10px;
+      background: #000523;
+      padding: 18px 22px;
+      color: #FFFFFF;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 19px;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .unknown-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      margin-top: 20px;
+    }
+    .unknown-item {
+      min-height: 64px;
+      border-top: 1px solid #D8D8E2;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: start;
+      gap: 10px;
+      padding: 12px 8px 8px 0;
+      color: #000523;
+      font-size: 14px;
+      line-height: 1.42;
+    }
+    .unknown-item .question-number {
+      color: #F0281E;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .unknown-callout {
+      margin-top: 14px;
+      border-radius: 10px;
+      background: #000523;
+      padding: 16px 20px;
+      color: #FFFFFF;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .research-frame {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .frame-step {
+      min-height: 260px;
+      border: 1px solid #D8D8E2;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 16px 14px;
+      box-shadow: 0 8px 24px rgba(0,5,35,.06);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .frame-step + .frame-step::before {
+      content: "↓";
+      position: absolute;
+      left: -13px;
+      top: 48%;
+      color: #1D1890;
+      font-size: 18px;
+      background: #FFFFFF;
+    }
+    .frame-number {
+      display: block;
+      color: #F0281E;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 24px;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+    .frame-step h3 {
+      min-height: 38px;
+      margin: 0 0 8px;
+      color: #000523;
+      font-size: 17px;
+      line-height: 1.2;
+      display: flex;
+      align-items: end;
+    }
+    .frame-step p {
+      margin: 0;
+      color: #5D6078;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .frame-step .frame-lead {
+      min-height: 42px;
+      margin: 0 0 10px;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .frame-step ul {
+      margin: 0;
+      padding-left: 14px;
+      color: #5D6078;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .frame-step li { margin: 5px 0; }
+    .frame-step .frame-note {
+      display: block;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid #D8D8E2;
+      color: #000523;
+      font-size: 11.5px;
+      line-height: 1.38;
+    }
+
+    .need-flow {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .need-card {
+      min-height: 390px;
+      border: 1px solid #D8D8E2;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,5,35,.06);
+    }
+    .need-card.evaluate { border-top: 8px solid #A496F9; }
+    .need-card.orient { border-top: 8px solid #F0281E; }
+    .need-card.continue { border-top: 8px solid #1D1890; }
+    .need-card h3 {
+      margin: 0 0 12px;
+      color: #000523;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+    .need-card .question {
+      min-height: 58px;
+      margin: 0 0 14px;
+      padding: 0 0 12px;
+      border: 0;
+      border-radius: 0;
+      border-bottom: 1px solid #D8D8E2;
+      background: transparent;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.32;
+      display: block;
+    }
+    .need-card .need-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #5D6078;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .need-card ul {
+      margin: 0;
+      padding-left: 17px;
+      color: #000523;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .need-card li { margin: 7px 0; }
+    .need-primary {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #D8D8E2;
+      color: #000523;
+      font-family: "TV 2 Bold", Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .slide[data-slide="0"] {
+      background: var(--bg);
+      color: #FFFFFF;
+    }
+    .slide[data-slide="0"] .topline,
+    .slide[data-slide="0"] .footer,
+    .slide[data-slide="0"] .question p {
+      color: #D8D8E2;
+    }
+    .slide[data-slide="0"] h1,
+    .slide[data-slide="0"] .question-title {
+      color: #FFFFFF;
+    }
+    .slide[data-slide="0"] .question {
+      background: transparent;
+      border: 0;
+      border-top: 1px solid rgba(229,215,255,.28);
+      border-radius: 0;
+      padding: 14px 0 12px;
+    }
+    .slide[data-slide="1"],
+    .slide[data-slide="2"],
+    .slide[data-slide="3"],
+    .slide[data-slide="4"],
+    .slide[data-slide="5"],
+    .slide[data-slide="6"],
+    .slide[data-slide="7"],
+    .slide[data-slide="8"],
+    .slide[data-slide="9"] {
+      background: #FFFFFF;
+      color: #000523;
+    }
+    .slide[data-slide="1"] .topline,
+    .slide[data-slide="1"] .footer,
+    .slide[data-slide="2"] .topline,
+    .slide[data-slide="2"] .footer,
+    .slide[data-slide="3"] .topline,
+    .slide[data-slide="3"] .footer,
+    .slide[data-slide="4"] .topline,
+    .slide[data-slide="4"] .footer,
+    .slide[data-slide="5"] .topline,
+    .slide[data-slide="5"] .footer,
+    .slide[data-slide="6"] .topline,
+    .slide[data-slide="6"] .footer,
+    .slide[data-slide="7"] .topline,
+    .slide[data-slide="7"] .footer,
+    .slide[data-slide="8"] .topline,
+    .slide[data-slide="8"] .footer,
+    .slide[data-slide="9"] .topline,
+    .slide[data-slide="9"] .footer {
+      color: #5D6078;
+    }
+    .slide[data-slide="1"] h2,
+    .slide[data-slide="2"] h2,
+    .slide[data-slide="3"] h2,
+    .slide[data-slide="4"] h2,
+    .slide[data-slide="5"] h2,
+    .slide[data-slide="6"] h2,
+    .slide[data-slide="7"] h2,
+    .slide[data-slide="8"] h2,
+    .slide[data-slide="9"] h2 {
+      color: #000523;
+      font-family: var(--serif);
+      font-weight: 700;
+    }
+    .slide[data-slide="1"] .count-card,
+    .slide[data-slide="1"] .method-list,
+    .slide[data-slide="1"] .model-node,
+    .slide[data-slide="2"] .flow,
+    .slide[data-slide="2"] .gap-card,
+    .slide[data-slide="3"] .flow,
+    .slide[data-slide="3"] .gap-card,
+    .slide[data-slide="4"] .flow,
+    .slide[data-slide="4"] .gap-card,
+    .slide[data-slide="5"] .flow,
+    .slide[data-slide="5"] .gap-card,
+    .slide[data-slide="6"] .flow,
+    .slide[data-slide="6"] .gap-card,
+    .slide[data-slide="7"] .flow,
+    .slide[data-slide="7"] .gap-card,
+    .slide[data-slide="8"] .check,
+    .slide[data-slide="9"] .frame-step {
+      background: #FFFFFF;
+      border-color: #D8D8E2;
+      box-shadow: 0 8px 24px rgba(0,5,35,.06);
+    }
+    .slide[data-slide="1"] .method-list li,
+    .slide[data-slide="1"] .count-card .label,
+    .slide[data-slide="2"] .gap-card p,
+    .slide[data-slide="3"] .gap-card p,
+    .slide[data-slide="4"] .gap-card p,
+    .slide[data-slide="5"] .gap-card p,
+    .slide[data-slide="6"] .gap-card p,
+    .slide[data-slide="7"] .gap-card p,
+    .slide[data-slide="8"] .check p {
+      color: #5D6078;
+    }
+
+    @media (max-height: 720px) {
+      .slide { padding: 22px 38px 16px; }
+      h1 { font-size: 52px; }
+      h2 { font-size: 40px; }
+      .step { min-height: 230px; }
+      .step-number { margin-bottom: 28px; }
+    }
+    @media (max-width: 980px) {
+      html, body { height: auto; overflow: auto; }
+      .slide { display: none; min-height: 100vh; padding: 22px 20px 18px; }
+      .slide.active { display: block; }
+      .content { padding: 38px 0 28px; }
+      .hero-grid, .flow-grid { grid-template-columns: 1fr; }
+      .journey { grid-template-columns: 1fr 1fr; }
+      .step { min-height: 180px; }
+      .step-number { margin-bottom: 20px; }
+      .footer { margin-top: 20px; }
+      .source { max-width: 60%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="Præsentation">
+    <section class="slide active" data-slide="0">
+      <header class="topline">
+        <div class="brand"><span class="brandmark"></span><span>PCS · Programsider</span></div>
+        <span>30. nov. 2026</span>
+      </header>
+      <div class="content hero-grid">
+        <div>
+          <div class="eyebrow">Programside-serier-survey</div>
+          <h1>Hvordan hjælper — eller hindrer — programsiden seeren?</h1>
+        </div>
+        <aside aria-label="Overordnede og specifikke researchspørgsmål">
+          <div class="question-stack">
+            <div class="question">
+              <span class="question-title">Situation og mål</span>
+              <p>Hvad var seerens situation, da vedkommende brugte — eller ikke brugte — programsiden, og hvad forsøgte seeren at opnå?</p>
+            </div>
+            <div class="question">
+              <span class="question-title">Sidens rolle</span>
+              <p>Hvad havde seeren brug for at vide eller kunne gøre i situationen, og hvordan hjalp eller hindrede programsiden seeren i det?</p>
+            </div>
+            <div class="question">
+              <span class="question-title">Resultat</span>
+              <p>Hvad gjorde seeren efter besøget, og oplevede seeren at have nået det, vedkommende kom for?</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <footer class="footer">
+        <div class="source">Overordnet spørgsmål: I hvilke situationer har programsiden betydning for seeren, hvilke behov skal den understøtte, og hvilken rolle spiller den i seerens videre rejse?</div>
+        <div class="nav">
+          <div class="dots" aria-label="Slide-navigation"></div>
+          <button class="nav-button prev" aria-label="Forrige slide">←</button>
+          <button class="nav-button next" aria-label="Næste slide">→</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="1">
+      <header class="topline">
+        <div class="brand"><span class="brandmark"></span><span>PCS · Programsider</span></div>
+        <span>Metode og data</span>
+      </header>
+      <div class="content">
+        <div class="eyebrow">Eksplorativt survey</div>
+        <h2>Et første, eksplorativt blik på seerens rejse</h2>
+        <div class="method-grid">
+          <aside class="count-card" aria-label="Antal fuldførte besvarelser">
+            <span class="number">42</span>
+            <span class="label">fuldførte<br>besvarelser</span>
+          </aside>
+          <div class="method-list">
+            <ul>
+              <li>Survey om konkrete eller nylige besøg på en programside</li>
+              <li><strong>Fokus på situation, behov og efterfølgende handling</strong></li>
+              <li>Besvarelserne giver mønstre og hypoteser, ikke et repræsentativt billede af alle TV 2 Play-seere</li>
+            </ul>
+            <div class="method-note">
+              <strong>Vigtig metodisk markering:</strong> Resultaterne er indikative. De hjælper os med at identificere relevante mønstre og spørgsmål, som efterfølgende kan undersøges mere målrettet.
+            </div>
+          </div>
+        </div>
+        <div class="journey-model" aria-label="Situation, behov på programsiden og næste handling">
+          <div class="model-node">Situation</div>
+          <div class="model-arrow">→</div>
+          <div class="model-node">Behov på programsiden</div>
+          <div class="model-arrow">→</div>
+          <div class="model-node">Næste handling</div>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="source">Metodemarkering: selvrapportering · 42 fuldførte besvarelser · ikke repræsentativt befolkningsestimat</div>
+        <div class="nav">
+          <div class="dots"></div>
+          <button class="nav-button prev" aria-label="Forrige slide">←</button>
+          <button class="nav-button next" aria-label="Næste slide">→</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="2">
+      <header class="topline">
+        <div class="brand"><span class="brandmark"></span><span>PCS · Programsider</span></div>
+        <span>Spørgeramme</span>
+      </header>
+      <div class="content">
+        <div class="eyebrow">Surveyets ramme</div>
+        <h2>Seerens rejse gennem tre dele</h2>
+        <div class="framework-grid">
+          <article class="framework-card accent-1">
+            <span class="framework-number">01</span>
+            <h3>Situation og mål</h3>
+            <p>Hvad var seerens situation ved besøget, og hvad forsøgte vedkommende at opnå?</p>
+            <div class="elements">
+              Situation ved start<br>
+              Anledning til besøget<br>
+              Enhed og intention
+            </div>
+          </article>
+          <article class="framework-card accent-2">
+            <span class="framework-number">02</span>
+            <h3>Sidens rolle</h3>
+            <p>Hvad havde seeren brug for at vide eller kunne gøre, og hvordan hjalp eller hindrede siden?</p>
+            <div class="elements">
+              Behov på siden<br>
+              Dele af siden, der blev brugt<br>
+              Mangel eller hindring
+            </div>
+          </article>
+          <article class="framework-card accent-3">
+            <span class="framework-number">03</span>
+            <h3>Resultat</h3>
+            <p>Hvad gjorde seeren umiddelbart efter besøget, og oplevede vedkommende at nå målet?</p>
+            <div class="elements">
+              Afspilning eller andet indhold<br>
+              Søgning eller afbrydelse<br>
+              Efterfølgende handling
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="source">Rammen kobler situation, behov på programsiden og næste handling i ét serierelateret besøg.</div>
+        <div class="nav">
+          <div class="dots"></div>
+          <button class="nav-button prev" aria-label="Forrige slide">←</button>
+          <button class="nav-button next" aria-label="Næste slide">→</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="3">
+      <header class="topline">
+        <div class="brand"><span class="brandmark"></span><span>PCS · Programsider</span></div>
+        <span>Slide 3 · Første indsigt</span>
+      </header>
+      <div class="content">
+        <div class="eyebrow">Første indsigt</div>
+        <h2>Seerne kommer til programsiden fra forskellige situationer</h2>
+        <div class="category-flow">
+          <article class="category-card blue">
+            <span class="category-kicker">Kategori 3 · åbne svar</span>
+            <h3>Jeg leder mere åbent</h3>
+            <p>“Er der noget, jeg har lyst til at se?”</p>
+            <div class="examples">Underholdning · kedsomhed · noget spændende</div>
+            <div class="need-block">
+              <strong>Behov på siden</strong>
+              <span>Orientere sig i serier og afsnit. Bekræfte, hvad der er tilgængeligt og hvor man starter.</span>
+              <span class="need-primary-inline">Primært behov: ORIENTERE</span>
+            </div>
+          </article>
+          <div class="category-arrow">→</div>
+          <article class="category-card yellow">
+            <span class="category-kicker">Kategori 2 · 4/42</span>
+            <h3>Jeg har noget i tankerne</h3>
+            <p>“Er den her serie noget for mig?”</p>
+            <div class="examples">Anbefaling · hørt om serien · vil undersøge den</div>
+            <div class="need-block">
+              <strong>Behov på siden</strong>
+              <span>Forstå indhold og relevans. Dan et indtryk via beskrivelse, billeder og trailer.</span>
+              <span class="need-primary-inline">Primært behov: VURDERE</span>
+            </div>
+          </article>
+          <div class="category-arrow">→</div>
+          <article class="category-card green">
+            <span class="category-kicker">Kategori 1 · 24/42</span>
+            <h3>Jeg følger allerede noget</h3>
+            <p>“Jeg skal videre i min serie”</p>
+            <div class="examples">Fortsætte · næste afsnit · nyt afsnit · genbesøg</div>
+            <div class="need-block">
+              <strong>Behov på siden</strong>
+              <span>Se, hvad der er set. Find næste afsnit. Fortsæt og kom hurtigt til afspilning.</span>
+              <span class="need-primary-inline">Primært behov: FORTSÆTTE</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="source">Observation: svarene falder i tre hovedkategorier fra fortsættelse til mere åben udforskning. Evidens: B — selvrapportering fra survey.</div>
+        <div class="nav">
+          <div class="dots"></div>
+          <button class="nav-button prev" aria-label="Forrige slide">←</button>
+          <button class="nav-button next" aria-label="Næste slide">→</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="4">
+      <header class="topline">
+        <div class="brand"><span class="brandmark"></span><span>PCS · Programsider</span></div>
+        <span>Slide 5 · Efterfølgende handling</span>
+      </header>
+      <div class="content">
+        <div class="eyebrow">Næste handling</div>
+        <h2>Hvad gør seeren efter programsiden?</h2>
+        <div class="next-action-grid">
+          <article class="next-action-stat">
+            <div class="big-number">25/42</div>
+            <h3>startede eller fortsatte afspilning efter besøget på programsiden</h3>
+            <span class="percent">Ca. 60 % af de fuldførte besvarelser</span>
+          </article>
+          <aside class="next-action-insight">
+            <div class="observation-box">
+              <h3>Hvad fortæller det os?</h3>
+              <ul>
+                <li><strong>Afspilning er en central næste handling i besvarelserne.</strong></li>
+                <li>Men 17/42 beskriver ikke start eller fortsættelse af afspilning.</li>
+              </ul>
+            </div>
+            <div class="research-question-box">
+              <h3>Det interessante researchspørgsmål</h3>
+              <p>Hvornår er programsiden et skridt direkte mod afspilning, og hvornår spiller siden en anden rolle i seerens rejse?</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="source">Observation: 25 af 42 besvarelser nævner start eller fortsættelse af afspilning som næste handling. Evidens: B — selvrapportering fra survey.</div>
+        <div class="nav">
+          <div class="dots"></div>
+          <button class="nav-button prev" aria-label="Forrige slide">←</button>
+          <button class="nav-button next" aria-label="Næste slide">→</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="5">
+      <header class="topline">
+        <div class="brand"><span class="brandmark"></span><span>PCS · Programsider</span></div>
+        <span>Slide 6 · Hovedkonklusion</span>
+      </header>
+      <div class="content">
+        <div class="eyebrow">Opsummering</div>
+        <h2>Programsidens rolle afhænger af situationen</h2>
+        <div class="summary-flow">
+          <article class="summary-card">
+            <h3>Mindre afklaret</h3>
+            <p>“Er det noget for mig?”</p>
+            <span class="summary-role">→ Vurdere</span>
+          </article>
+          <div class="summary-arrow">→</div>
+          <article class="summary-card">
+            <h3>Har valgt serien</h3>
+            <p>“Hvad skal jeg se?”</p>
+            <span class="summary-role">→ Orientere</span>
+          </article>
+          <div class="summary-arrow">→</div>
+          <article class="summary-card">
+            <h3>Følger serien</h3>
+            <p>“Hvor var jeg kommet til?”</p>
+            <span class="summary-role">→ Fortsætte</span>
+          </article>
+        </div>
+        <div class="main-conclusion">
+          Programsidens betydning afhænger af den situation, seeren kommer fra. Den kan både fungere som beslutningsstøtte, orienteringspunkt og vej videre til afspilning.
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="source">Hovedkonklusion på survey-delen: programsiden har ikke én fast rolle; rollen ændres med seerens situation og afklarethed.</div>
+        <div class="nav">
+          <div class="dots"></div>
+          <button class="nav-button prev" aria-label="Forrige slide">←</button>
+          <button class="nav-button next" aria-label="Næste slide">→</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="6">
+      <header class="topline">
+        <div class="brand"><span class="brandmark"></span><span>PCS · Programsider</span></div>
+        <span>Videnshul · næste research</span>
+      </header>
+      <div class="content">
+        <div class="eyebrow">Hvad ved vi stadig ikke?</div>
+        <h2>Surveyet giver retning — og rejser nye spørgsmål</h2>
+        <div class="unknown-grid">
+          <div class="unknown-item"><span class="question-number">01</span><span>Hvilke situationer fylder mest i <strong>faktisk brug</strong> af programsiderne?</span></div>
+          <div class="unknown-item"><span class="question-number">02</span><span>Hvad udløser besøget på programsiden?</span></div>
+          <div class="unknown-item"><span class="question-number">03</span><span>Hvordan opleves siden konkret i de forskellige situationer?</span></div>
+          <div class="unknown-item"><span class="question-number">04</span><span>Hvor opstår der friktion mellem <strong>behov og næste handling</strong>?</span></div>
+          <div class="unknown-item"><span class="question-number">05</span><span>Hvad betyder det, når en seer <strong>ikke</strong> går videre til afspilning?</span></div>
+          <div class="unknown-item"><span class="question-number">06</span><span>Er behovene forskellige mellem en ny serie og en serie, seeren allerede følger?</span></div>
+        </div>
+        <div class="unknown-callout">
+          Det er de spørgsmål, vi nu kan undersøge mere målrettet gennem kvalitative studier og adfærdsdata.
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="source">Begrænsning: 42 selvrapporterede besøg viser retning, ikke hyppighed eller årsag i den samlede seerbase.</div>
+        <div class="nav">
+          <div class="dots"></div>
+          <button class="nav-button prev" aria-label="Forrige slide">←</button>
+          <button class="nav-button next" aria-label="Næste slide">→</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="7">
+      <header class="topline">
+        <div class="brand"><span class="brandmark"></span><span>PCS · Programsider</span></div>
+        <span>Åben routing</span>
+      </header>
+      <div class="content flow-grid">
+        <div class="flow">
+          <div class="flow-title">Faktisk Preely-routing</div>
+          <div class="route">
+            <div class="route-node">Besøg i dag eller i går</div>
+            <span class="arrow">→</span>
+            <div class="route-node">Åbnede bestemt serieside?</div>
+          </div>
+          <div class="branch">
+            <div class="route-node yes">JA<br><strong>Fortæl om siden</strong></div>
+            <div class="route-node no">NEJ / USIKKER<br><strong>Ingen handling sat</strong></div>
+          </div>
+        </div>
+        <div>
+          <div class="gap-card alert">
+            <span class="tag red">Høj prioritet</span>
+            <h3>Besvarelser kan ikke komme videre</h3>
+            <p><strong>Fortolkning:</strong> Routing-fejlen skaber en blind vej for en relevant del af brugerrejsen.</p>
+          </div>
+          <div class="gap-card" style="margin-top: 12px;">
+            <span class="tag">To mulige valg</span>
+            <h3>Afslut eller fortsæt uden siden</h3>
+            <p><strong>Anbefaling:</strong> Aktivér en gennemført vej uden siden — eller beslut, at disse deltagere afsluttes.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="source">Observation: knappen "Nej / usikker" står på "Choose". Kilde: programside-serier-survey.md. Evidens: C — dokumenteret Preely-opsætning.</div>
+        <div class="nav">
+          <div class="dots"></div>
+          <button class="nav-button prev" aria-label="Forrige slide">←</button>
+          <button class="nav-button next" aria-label="Næste slide">→</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="8">
+      <header class="topline">
+        <div class="brand"><span class="brandmark"></span><span>PCS · Programsider</span></div>
+        <span>Næste beslutninger</span>
+      </header>
+      <div class="content">
+        <div class="eyebrow">Før deling og udsendelse</div>
+        <h2>Gør instrumentet svarende til sit formål</h2>
+        <div class="check-grid" style="margin-top: 24px;">
+          <article class="check done">
+            <span class="icon">✓</span>
+            <div><h3>Formål er afgrænset</h3><p>Ét serierelateret besøg, i dag eller i går; serier frem for hele indholdskataloget.</p></div>
+          </article>
+          <article class="check done">
+            <span class="icon">✓</span>
+            <div><h3>Erindringsvindue er kort</h3><p>Screeningen accepterer kun "I dag" og "I går". Det begrænser rekonstruerede svar.</p></div>
+          </article>
+          <article class="check next">
+            <span class="icon">1</span>
+            <div><h3>Afklar routing uden siden</h3><p>Enten fuld vej for "Nej / usikker", eller et bevidst afslutningsflow.</p></div>
+          </article>
+          <article class="check next">
+            <span class="icon">2</span>
+            <div><h3>Pilotér og afklar måling</h3><p>Test forståelse; beslut, om samlet resultat og behov uden side skal med.</p></div>
+          </article>
+        </div>
+        <div class="decision">
+          <strong>Anbefaling:</strong> Undlad at åbne deling eller udsende invitationer, før routing, samtykke og rekrutteringsbredde er afklaret.
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="source">Kilde: "Før udsendelse" i <a href="../research/programside-serier-survey.md">programside-serier-survey.md</a>. Observationer adskilt fra fortolkning og anbefaling.</div>
+        <div class="nav">
+          <div class="dots"></div>
+          <button class="nav-button prev" aria-label="Forrige slide">←</button>
+          <button class="nav-button next" aria-label="Næste slide">→</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="slide" data-slide="9">
+      <header class="topline">
+        <div class="brand"><span class="brandmark"></span><span>PCS · Programsider</span></div>
+        <span>Sidste slide · Fælles ramme</span>
+      </header>
+      <div class="content">
+        <div class="eyebrow">Fælles researchramme</div>
+        <h2>En fælles researchramme</h2>
+        <div class="research-frame">
+          <article class="frame-step">
+            <span class="frame-number">1</span>
+            <h3>Situation</h3>
+            <p class="frame-lead">Hvad bringer brugeren til programsiden?</p>
+            <ul>
+              <li>Undersøger flere serier</li>
+              <li>Har hørt om en bestemt serie</li>
+              <li>Følger allerede en serie</li>
+              <li>Vil finde næste/seneste afsnit</li>
+            </ul>
+          </article>
+          <article class="frame-step">
+            <span class="frame-number">2</span>
+            <h3>Afklarethed</h3>
+            <p class="frame-lead">Hvad har brugeren allerede besluttet?</p>
+            <span class="frame-note"><strong>Udforsker → overvejer bestemt serie → har valgt serien → følger allerede serien</strong></span>
+          </article>
+          <article class="frame-step">
+            <span class="frame-number">3</span>
+            <h3>Behov</h3>
+            <p class="frame-lead">Hvad forsøger brugeren at opnå på siden?</p>
+            <ul>
+              <li><strong>Vurdere:</strong> hvad serien handler om og omfang</li>
+              <li><strong>Orientere:</strong> hvor man er nået til og hvor meget der er tilbage</li>
+              <li><strong>Fortsætte:</strong> se næste afsnit</li>
+            </ul>
+          </article>
+          <article class="frame-step">
+            <span class="frame-number">4</span>
+            <h3>Sidens understøttelse</h3>
+            <p class="frame-lead">Hjælper siden brugeren — og hvor opstår friktion?</p>
+            <span class="frame-note">Undersøges videre gennem usability tests, interviews og adfærdsdata.</span>
+          </article>
+          <article class="frame-step">
+            <span class="frame-number">5</span>
+            <h3>Udfald</h3>
+            <p class="frame-lead">Hvad sker bagefter, og blev behovet opfyldt?</p>
+            <span class="frame-note"><strong>Play er ikke automatisk succes.</strong> At afvise eller undersøge en serie kan være et vellykket udfald.</span>
+          </article>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="source">Fremtidige undersøgelser kan konsekvent følge: situation → afklarethed → behov → sidens understøttelse → udfald. Kildeeksempel: Serier__behov_og_brugerrejser_var2-sessions.csv.</div>
+        <div class="nav">
+          <div class="dots"></div>
+          <button class="nav-button prev" aria-label="Forrige slide">←</button>
+          <button class="nav-button next" aria-label="Næste slide">→</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.brandmark').forEach((mark) => {
+      mark.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#F0281E"/><path d="M8.96635 13.7136C8.53675 14.4744 8.35195 14.8104 7.89835 14.8104C7.57915 14.8104 7.25995 14.6472 7.25995 14.0568C7.25995 13.4664 7.27195 11.064 7.27195 11.064H5.42395V14.2008C5.42395 16.0488 6.77995 16.656 7.88635 16.656C8.89195 16.656 9.54955 16.1976 10.2552 14.9712C10.56 14.4456 12.504 11.064 12.504 11.064H10.464C10.464 11.064 9.55675 12.6696 8.96635 13.7136Z" fill="white"/><path d="M18.9359 16.608H11.6639L12.7127 14.76H18.9359V16.608Z" fill="white"/><path d="M17.0879 7.36801H4.12793V9.21601H17.0879C17.5991 9.21601 18.0239 9.61681 18.0239 10.128C18.0239 10.6392 17.5991 11.064 17.0879 11.064C15.9767 11.064 14.7599 11.064 14.7599 11.064L13.6871 12.912C13.6871 12.912 15.8903 12.912 17.0879 12.912C18.6215 12.912 19.8719 11.6616 19.8719 10.128C19.8719 8.59441 18.6215 7.36801 17.0879 7.36801Z" fill="white"/></svg>';
+    });
+
+    const slides = [...document.querySelectorAll('.slide')];
+    const dotsContainers = [...document.querySelectorAll('.dots')];
+    let current = 0;
+
+    dotsContainers.forEach((container) => {
+      container.innerHTML = slides.map((_, i) =>
+        `<button class="dot${i === 0 ? ' active' : ''}" data-dot="${i}" aria-label="Gå til slide ${i + 1}"></button>`
+      ).join('');
+    });
+
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+      document.querySelectorAll('.dot').forEach((dot, i) => dot.classList.toggle('active', i === current));
+    }
+
+    document.querySelectorAll('.next').forEach(button => button.addEventListener('click', () => showSlide(current + 1)));
+    document.querySelectorAll('.prev').forEach(button => button.addEventListener('click', () => showSlide(current - 1)));
+    document.querySelectorAll('.dot').forEach(dot => dot.addEventListener('click', () => showSlide(Number(dot.dataset.dot))));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'PageDown') showSlide(current + 1);
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') showSlide(current - 1);
+      if (/^([1-9]|10)$/.test(event.key)) showSlide(Number(event.key) - 1);
+    });
+
+    const detail = document.getElementById('journey-detail');
+    document.querySelectorAll('.step').forEach((step) => {
+      step.addEventListener('click', () => {
+        document.querySelectorAll('.step').forEach(item => item.classList.remove('active'));
+        step.classList.add('active');
+        detail.textContent = step.dataset.detail;
+      });
+    });
+  </script>
+</body>
+</html>
